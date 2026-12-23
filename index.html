@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>سامانه هوشمند عربی دوازدهم | درس ۴ و ۵</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--teal:#0f766e;--gold:#f59e0b;--violet:#7c3aed;--ink:#172033;--muted:#64748b;--paper:#f6f8fc;--line:#e2e8f0;--shadow:0 12px 35px #1e293b12}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eff6ff,#f8fafc 340px);font-family:Tahoma,"Segoe UI",sans-serif;color:var(--ink);line-height:1.85}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.bismillah{text-align:center;font-family:serif;font-size:30px;font-weight:bold;color:#0f3b65;margin:15px 0}
+#gate{max-width:950px;margin:20px auto;padding:15px}.gate-card,.panel,.stat,.lesson-card,.game-card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.gate-card{overflow:hidden}.gate-top{background:linear-gradient(125deg,#172554,#1d4ed8 58%,#0f766e);color:white;text-align:center;padding:30px}.gate-top h1{margin:0;font-size:clamp(23px,4vw,36px)}.gate-top p{color:#dbeafe;margin:6px}
+.gate-body{max-width:650px;margin:auto;padding:25px}.field-label{display:block;font-weight:bold;margin:8px 0}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:white;color:#0f172a}
+.primary,.secondary,.ghost,.danger{padding:10px 15px;border-radius:12px;font-weight:bold}.primary{background:linear-gradient(120deg,#2563eb,#0f766e);color:white}.secondary{background:#e0e7ff;color:#1e3a8a}.ghost{background:#f1f5f9;color:#334155}.danger{background:#ffe4e6;color:#9f1239}
+.producer{text-align:center;color:#64748b;font-size:13px;margin:12px}.muted{color:#64748b;font-size:13px}
+#app{display:none;max-width:1400px;margin:auto;padding:14px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:14px;position:sticky;top:7px;z-index:10}
+.brand{display:flex;align-items:center;gap:10px}.brand-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#1d4ed8,#0f766e);display:grid;place-items:center;color:white;font-size:24px}.brand h1{font-size:17px;margin:0;color:#172554}.brand small{font-size:11px;color:#64748b;display:block}
+.top-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.student-pill{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:bold}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:14px;align-items:start}.sidebar{background:white;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);position:sticky;top:86px}
+.nav-title{font-size:11px;color:#94a3b8;font-weight:bold;padding:9px 10px 3px}.navbtn{width:100%;display:flex;gap:9px;text-align:right;background:transparent;color:#475569;padding:9px 11px;border-radius:11px;margin:2px 0;font-size:13px}.navbtn:hover{background:#f1f5f9}.navbtn.active{background:#e0e7ff;color:#1e40af;font-weight:bold}
+.content{min-width:0}.hero{background:linear-gradient(120deg,#172554,#1d4ed8 60%,#0f766e);color:white;border-radius:22px;padding:24px;margin-bottom:14px}.hero h2{margin:0 0 5px}.hero p{margin:0;color:#dbeafe}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat{padding:13px}.stat strong{display:block;color:#1d4ed8;font-size:24px}.stat small{color:#64748b}
+.panel{padding:17px;margin-bottom:13px}.panel h3{margin:0 0 9px;color:#172554}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:5px 0 13px}.section-head h2{margin:0;color:#172554;font-size:21px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lesson-card{padding:17px}.lesson-card.l4{border-top:5px solid #0f766e}.lesson-card.l5{border-top:5px solid #7c3aed}.lesson-card h3{margin:4px 0;color:#172554}.lesson-card p{color:#64748b;font-size:13px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}.chip,.badge{display:inline-block;background:#f1f5f9;color:#475569;padding:4px 9px;border-radius:99px;font-size:11px}
+.arabic{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:21px;line-height:2.05;text-align:right;color:#12213a;direction:rtl}.arabic.small{font-size:17px}.arabic.center{text-align:center}
+.translation{background:#f8fafc;border-right:3px solid #38bdf8;padding:8px 12px;border-radius:10px;color:#334155;margin:6px 0 12px;font-size:13px}
+.word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.word{border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:white;display:flex;justify-content:space-between;gap:9px}.word .ar{font-family:serif;font-size:19px;color:#1d4ed8;font-weight:bold}.word .meaning{color:#64748b;font-size:12px}
+.rule{background:linear-gradient(110deg,#f8fafc,#eef2ff);border:1px solid #dbeafe;border-radius:14px;padding:13px;margin:9px 0}.rule h4{margin:0 0 5px;color:#1e40af}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #e2e8f0;padding:8px;text-align:right}th{background:#eff6ff;color:#1e3a8a}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.game-card{padding:13px;text-align:right}.game-card .ico{font-size:26px}.game-card h4{margin:3px 0;color:#172554}.game-card p{margin:0;color:#64748b;font-size:11px}
+.modal{position:fixed;inset:0;background:#0f172acc;z-index:99;display:none;align-items:center;justify-content:center;padding:12px}.modal.show{display:flex}.modalbox{background:white;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:20px;padding:18px}.modalhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:9px;margin-bottom:10px}.modalhead h3{margin:0;color:#172554}
+.option{width:100%;display:block;text-align:right;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;margin:6px 0;color:#1e293b}.option:hover{background:#eff6ff;border-color:#93c5fd}.option.correct{background:#dcfce7;border-color:#86efac;color:#166534}.option.wrong{background:#ffe4e6;border-color:#fda4af;color:#9f1239}
+.feedback{border-radius:11px;padding:10px 12px;margin:9px 0;font-size:13px}.good{background:#dcfce7;color:#166534}.bad{background:#ffe4e6;color:#9f1239}
+.progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#14b8a6)}
+.result-big{font-size:40px;font-weight:bold;color:#1d4ed8;text-align:center}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.memory-card{height:78px;border-radius:11px;background:linear-gradient(135deg,#1e40af,#0f766e);color:white;font-weight:bold}.memory-card.opened,.memory-card.matched{background:#e0f2fe;color:#0c4a6e;border:1px solid #7dd3fc}
+.wheel{width:175px;height:175px;border-radius:50%;margin:12px auto;background:conic-gradient(#2563eb 0 45deg,#0f766e 45deg 90deg,#7c3aed 90deg 135deg,#f59e0b 135deg 180deg,#e11d48 180deg 225deg,#0891b2 225deg 270deg,#4f46e5 270deg 315deg,#16a34a 315deg);display:grid;place-items:center;color:white;font-size:21px;border:7px solid #e2e8f0}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:11px 13px;border-radius:12px;font-size:12px;margin:11px 0}.success-note{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:11px 13px;border-radius:12px;font-size:12px;margin:10px 0}
+.hidden{display:none!important}.footer{text-align:center;color:#94a3b8;font-size:11px;padding:18px}hr{border:0;border-top:1px solid #e2e8f0;margin:15px 0}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.nav-title{display:none}.navbtn{width:auto;min-width:max-content}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){#app{padding:7px}.topbar{position:static;align-items:flex-start;flex-direction:column}.grid2,.grid3,.word-grid{grid-template-columns:1fr}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-grid{grid-template-columns:repeat(3,1fr)}.bismillah{font-size:25px}}
+@media print{body{background:white}#gate,.topbar,.sidebar,.no-print,.footer{display:none!important}#app{display:block!important;max-width:none;padding:0}.layout{display:block}.view{display:block!important}.panel,.lesson-card{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body>
+<section id="gate">
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+<div class="gate-card"><div class="gate-top"><div style="font-size:40px">📚 ✨</div><h1>سامانه هوشمند یادگیری عربی</h1><p>عربی، زبان قرآن (۳) ـ پایه دوازدهم رشته ادبیات و علوم انسانی</p><p>درس چهارم: نِظامُ الطَّبیعَةِ | درس پنجم: يا إلهي</p></div>
+<div class="gate-body"><label class="field-label" for="studentName">نام و نام خانوادگی دانش‌آموز</label><input id="studentName" type="text" placeholder="نام و نام خانوادگی خود را وارد کنید"><div class="producer">تهیه‌کننده: <b>لیلا بیگی خردمند</b></div><button class="primary" style="width:100%;margin-top:15px" onclick="enterApp()">ورود به سامانه و شروع یادگیری ←</button><p class="muted" style="text-align:center">پس از ورود، آموزش، واژگان، قواعد، بازی‌ها و آزمون‌ها در دسترس است.</p></div></div></section>
+
+<div id="app">
+<header class="topbar"><div class="brand"><div class="brand-icon">ع</div><div><h1>عربی‌آموز | درس ۴ و ۵</h1><small>عربی، زبان قرآن (۳) ـ دوازدهم انسانی ـ چاپ ۱۴۰۵</small></div></div><div class="top-actions"><span class="student-pill" id="studentPill">دانش‌آموز</span><button class="ghost" onclick="showSection('reports')">🏅 کارنامه</button><button class="ghost" onclick="window.print()">🖨️ چاپ</button></div></header>
+<div class="layout"><aside class="sidebar">
+<div class="nav-title">محیط یادگیری</div>
+<button class="navbtn active" data-section="home" onclick="showSection('home',this)">🏠 داشبورد</button>
+<button class="navbtn" data-section="lessons" onclick="showSection('lessons',this)">📖 آموزش درس‌ها</button>
+<button class="navbtn" data-section="vocab" onclick="showSection('vocab',this)">🧠 المعجم و واژگان</button>
+<button class="navbtn" data-section="texts" onclick="showSection('texts',this)">📝 متن و ترجمه</button>
+<button class="navbtn" data-section="rules" onclick="showSection('rules',this)">🔎 کارگاه قواعد</button>
+<div class="nav-title">تمرین و ارزشیابی</div>
+<button class="navbtn" data-section="games" onclick="showSection('games',this)">🎮 مرکز ۱۸ بازی</button>
+<button class="navbtn" data-section="exams" onclick="showSection('exams',this)">📋 آزمون‌ساز</button>
+<button class="navbtn" data-section="worksheet" onclick="showSection('worksheet',this)">📄 کاربرگ چاپی</button>
+<button class="navbtn" data-section="tutor" onclick="showSection('tutor',this)">💡 معلم خصوصی</button>
+<div class="nav-title">گزارش و مدیریت</div>
+<button class="navbtn" data-section="reports" onclick="showSection('reports',this)">🏆 کارنامه من</button>
+<button class="navbtn" data-section="teacher" onclick="showSection('teacher',this)">👩‍🏫 پنل دبیر</button>
+</aside>
+<main class="content">
+<section id="home" class="view">
+<div class="hero"><h2 id="welcome">سلام، دانش‌آموز عزیز! 🌟</h2><p>یادگیری را از واژه آغاز کن، در متن به کار ببر، با قواعد آن را بشناس و با بازی و آزمون به تسلط برس.</p></div>
+<div class="stats"><div class="stat"><strong id="statProgress">۰٪</strong><small>پیشرفت ثبت‌شده</small></div><div class="stat"><strong id="statTests">۰</strong><small>آزمون انجام‌شده</small></div><div class="stat"><strong id="statScore">۰</strong><small>امتیاز آموزشی</small></div><div class="stat"><strong>۳۶</strong><small>واژه در المعجم دو درس</small></div></div>
+<div class="section-head"><h2>از کجا شروع کنیم؟</h2><span class="muted">مسیر پیشنهادی یادگیری</span></div>
+<div class="grid2"><div class="lesson-card l4"><div style="font-size:32px">🌱</div><span class="chip">درس چهارم</span><h3>نِظامُ الطَّبیعَةِ</h3><p>متن نظام طبیعت، تعادل زیستی، داستان کشاورز و قواعد مفعول مطلق.</p><div class="btn-row"><button class="primary" onclick="openLesson(4)">ورود به درس</button><button class="secondary" onclick="startGame('vocab')">بازی واژگان</button></div></div>
+<div class="lesson-card l5"><div style="font-size:32px">🤲</div><span class="chip">درس پنجم</span><h3>يا إلهي</h3><p>شعر دعا، واژگان، متن نهج‌البلاغه و قواعد اسلوب ندا.</p><div class="btn-row"><button class="primary" onclick="openLesson(5)">ورود به درس</button><button class="secondary" onclick="startGame('nida')">چالش ندا</button></div></div></div>
+<div class="panel" style="margin-top:13px"><h3>🎯 برنامه امروز تو</h3><div class="grid3"><div class="rule"><b>۱. مرور واژگان</b><p class="muted">واژه‌های دو درس را مرور کن.</p><button class="secondary" onclick="showSection('vocab')">شروع مرور</button></div><div class="rule"><b>۲. تمرین قواعد</b><p class="muted">مفعول مطلق و اسلوب ندا را تمرین کن.</p><button class="secondary" onclick="showSection('rules')">رفتن به قواعد</button></div><div class="rule"><b>۳. سنجش یادگیری</b><p class="muted">یک آزمون متنوع بده.</p><button class="secondary" onclick="showSection('exams')">شروع آزمون</button></div></div></div>
+<div class="notice">این نسخه مستقل و آفلاین اجرا می‌شود. نتایج در همین مرورگر ذخیره می‌شوند؛ برای انتقال سوابق از خروجی CSV استفاده کنید.</div>
+</section>
+<section id="lessons" class="view hidden"><div class="section-head"><h2>📖 آموزش درس‌ها</h2><span class="muted">متن، ترجمه، واژگان و تمرین‌ها</span></div><div class="grid2"><div class="lesson-card l4"><div style="font-size:30px">🌿</div><h3>الدَّرْسُ الرّابِعُ ـ نِظامُ الطَّبيعَةِ</h3><p>تعادل طبیعت و پیامدهای دخالت نادرست انسان در محیط زیست.</p><button class="primary" onclick="openLesson(4)">مشاهده محتوای کامل</button></div><div class="lesson-card l5"><div style="font-size:30px">🤲</div><h3>الدَّرْسُ الْخامِسُ ـ يا إلهي</h3><p>شعر دعا، درخواست توفیق و سلامت و آموزش اسلوب ندا.</p><button class="primary" onclick="openLesson(5)">مشاهده محتوای کامل</button></div></div><div id="lessonDetail" class="panel" style="margin-top:13px"><p class="muted">برای مشاهده متن و تمرین‌های هر درس، یکی از دو درس بالا را انتخاب کنید.</p></div></section>
+<section id="vocab" class="view hidden"><div class="section-head"><h2>🧠 واژه‌نامه کامل «المعجم»</h2><span class="muted">جست‌وجو، فلش‌کارت و مرور</span></div><div class="panel"><div class="grid2"><div><label class="field-label">انتخاب درس</label><select id="vocabLesson" onchange="renderVocab()"><option value="all">هر دو درس</option><option value="4">درس چهارم</option><option value="5">درس پنجم</option></select></div><div><label class="field-label">جست‌وجوی واژه یا معنی</label><input id="vocabSearch" type="text" placeholder="مثلاً: التوازن، تعادل، دعا..." oninput="renderVocab()"></div></div><div class="btn-row" style="margin:12px 0"><button class="primary" onclick="startGame('flash')">🃏 فلش‌کارت هوشمند</button><button class="secondary" onclick="startGame('match')">🔗 تطبیق واژه و معنی</button><button class="secondary" onclick="startGame('memory')">🧩 حافظه واژگان</button></div><div id="vocabList" class="word-grid"></div></div></section>
+<section id="texts" class="view hidden"><div class="section-head"><h2>📝 متن، ترجمه و درک مطلب</h2><span class="muted">متن‌های اصلی و تمرین خواندن</span></div><div class="panel"><div class="btn-row"><button class="secondary" onclick="renderText(4)">درس چهارم</button><button class="secondary" onclick="renderText(5)">درس پنجم</button><button class="ghost" onclick="speakCurrentText()">🔊 روخوانی</button><button class="ghost" onclick="speechSynthesis.cancel()">⏹ توقف صوت</button></div><div id="textContent" style="margin-top:13px"><p class="muted">یک درس را انتخاب کنید.</p></div></div></section>
+<section id="rules" class="view hidden"><div class="section-head"><h2>🔎 کارگاه قواعد</h2><span class="muted">آموزش مرحله‌ای و تمرین کاربردی</span></div>
+<div class="grid2"><div class="panel"><h3>درس چهارم: اَلْمَفْعولُ الْمُطْلَقُ</h3><div class="rule"><h4>تعریف</h4><p>مفعول مطلق، مصدری از فعلِ جمله است که برای تأکید بر انجام فعل یا بیان نوع و چگونگی آن می‌آید.</p></div><div class="rule"><h4>۱. مفعول مطلق تأکیدی</h4><p>مصدری از فعل جمله است که بر انجام فعل تأکید می‌کند و صفت یا مضاف‌الیه ندارد. در ترجمه می‌توان از «قطعاً»، «حتماً»، «بی‌گمان» و «واقعاً» استفاده کرد.</p><div class="arabic">اِسْتَغْفَرْتُ اللّٰهَ.</div><div class="translation">از خدا آمرزش خواستم.</div><div class="arabic">اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفاراً.</div><div class="translation">از خدا قطعاً آمرزش خواستم.</div></div><div class="rule"><h4>۲. مفعول مطلق نوعی</h4><p>مصدری از فعل جمله است که نوع و چگونگی انجام فعل را بیان می‌کند و صفت یا مضاف‌الیه دارد.</p><div class="arabic">اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفاراً صادِقاً.</div><div class="translation">از خدا صادقانه آمرزش خواستم.</div><div class="arabic">اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفارَ الصّالِحينَ.</div><div class="translation">از خدا مانند درستکاران آمرزش خواستم.</div></div><div class="notice">در ترجمه مفعول مطلق نوعیِ موصوف، می‌توان صفت را به‌صورت قید ترجمه کرد و نیازی به ترجمه جداگانه مصدر نیست.</div></div>
+<div class="panel"><h3>درس پنجم: أُسْلوبُ النِّداءِ</h3><div class="rule"><h4>حرف ندا و منادا</h4><p>مهم‌ترین حرف ندا در زبان عربی «يا» است. کلمه‌ای که پس از حرف ندا صدا زده می‌شود «منادا» نام دارد.</p><div class="arabic">يا طالِبُ، تَعالَ.</div><div class="translation">ای دانش‌آموز، بیا.</div></div><div class="rule"><h4>منادای دارای «ال»</h4><p>حرف ندای «يا» بر سر اسم بدون «ال» می‌آید. اگر منادا «ال» داشته باشد، با «أَيُّها» برای مذکر و «أَيَّتُها» برای مؤنث به کار می‌رود؛ این دو در این ساختار ترجمه نمی‌شوند.</p><div class="arabic">يا أَيُّهَا الْأَوْلادُ الْمُؤَدَّبونَ، حافِظوا عَلى نَظافَةِ الطَّبيعَةِ.</div><div class="arabic">يا أَيَّتُهَا الْبَناتُ الْمُؤَدَّباتُ، حافِظْنَ عَلى نَظافَةِ الطَّبيعَةِ.</div></div><div class="rule"><h4>حالت‌های ویژه</h4><ul><li>لفظ جلاله به دو صورت منادا می‌آید: «يا اللّٰهُ» و «اللّٰهُمَّ».</li><li>گاهی حرف ندا حذف می‌شود؛ مانند «رَبَّنا» که اصل آن «يا رَبَّنا» است.</li><li>گاهی ضمیر «ي» در منادا حذف می‌شود: «يا رَبِّ» به‌جای «يا رَبّي» و «يا قَوْمِ» به‌جای «يا قَوْمي».</li></ul></div></div></div>
+<div class="panel"><h3>جدول مصدرهای درس چهارم</h3><div class="table-wrap"><table><tr><th>ماضی</th><th>مضارع</th><th>مصدر</th></tr><tr><td>اِفْتَخَرَ</td><td>يَفْتَخِرُ</td><td>اِفْتِخار</td></tr><tr><td>اِسْتَخْدَمَ</td><td>يَسْتَخْدِمُ</td><td>اِسْتِخْدام</td></tr><tr><td>اِنْسَحَبَ</td><td>يَنْسَحِبُ</td><td>اِنْسِحاب</td></tr><tr><td>أَرْسَلَ</td><td>يُرْسِلُ</td><td>إِرْسال</td></tr><tr><td>عَلَّمَ</td><td>يُعَلِّمُ</td><td>تَعْليم</td></tr><tr><td>تَقَدَّمَ</td><td>يَتَقَدَّمُ</td><td>تَقَدُّم</td></tr><tr><td>تَعارَفَ</td><td>يَتَعارَفُ</td><td>تَعارُف</td></tr><tr><td>ساعَدَ</td><td>يُساعِدُ</td><td>مُساعَدَة</td></tr></table></div><p class="muted">مصدرهای ثلاثی مجردِ آمده در درس: صَبَرَ ـ صَبْر؛ ذَكَرَ ـ ذِكْر؛ قَرَأَ ـ قِراءَة؛ طارَ ـ طَيَران؛ هَجَمَ ـ هُجوم؛ عاشَ ـ عَيْش؛ فَتَحَ ـ فَتْح؛ خَرَجَ ـ خُروج؛ نامَ ـ نَوْم؛ ظَلَمَ ـ ظُلْم.</p><div class="btn-row"><button class="primary" onclick="startGame('grammar')">تمرین مفعول مطلق</button><button class="primary" onclick="startGame('nida')">تمرین اسلوب ندا</button></div></div></section>
+<section id="games" class="view hidden"><div class="section-head"><h2>🎮 مرکز بازی‌های آموزشی</h2><span class="badge">۱۸ بازی</span></div><p class="muted">هر بازی بر پایه واژگان، جمله‌ها، متن‌ها و قواعد همین دو درس طراحی شده است.</p><div id="gameGrid" class="game-grid"></div></section>
+<section id="exams" class="view hidden"><div class="section-head"><h2>📋 آزمون‌ساز هوشمند</h2><span class="muted">سطح‌بندی، زمان‌دار و تصحیح خودکار</span></div><div class="grid2"><div class="panel"><h3>انتخاب نوع آزمون</h3><label class="field-label">محتوای آزمون</label><select id="examType"><option value="mixed">آزمون جامع دو درس</option><option value="vocab">واژگان و المعجم</option><option value="text">متن و درک مطلب</option><option value="grammar">قواعد</option><option value="translation">ترجمه</option><option value="lesson4">فقط درس چهارم</option><option value="lesson5">فقط درس پنجم</option></select><label class="field-label">قالب آزمون</label><select id="examFormat"><option value="mixed">ترکیبی (چهارگزینه‌ای، درست/نادرست و جای خالی)</option><option value="mcq">چهارگزینه‌ای</option><option value="tf">صحیح و غلط</option><option value="fill">تکمیل واژه</option></select><label class="field-label">سطح دشواری</label><select id="examLevel"><option value="easy">آسان</option><option value="medium" selected>متوسط</option><option value="hard">دشوار</option><option value="mixed">ترکیبی</option></select><label class="field-label">تعداد سؤال</label><select id="examCount"><option>10</option><option selected>15</option><option>20</option><option>30</option></select><label class="field-label">زمان آزمون</label><select id="examTime"><option value="0">بدون محدودیت</option><option value="10">۱۰ دقیقه</option><option value="15" selected>۱۵ دقیقه</option><option value="20">۲۰ دقیقه</option></select><button class="primary" style="width:100%;margin-top:13px" onclick="startExam()">🚀 شروع آزمون</button></div><div class="panel"><h3>انواع ارزشیابی</h3><ul><li>چهارگزینه‌ای و مفهومی</li><li>صحیح و غلط</li><li>جای خالی و تکمیل عبارت</li><li>ترجمه جمله و عبارت</li><li>تشخیص قاعده و نقش کلمه</li><li>درک مطلب و تحلیل متن</li><li>سؤال‌های ترکیبی و چالشی</li></ul><div class="success-note">پس از پایان آزمون، نمره، پاسخ‌های صحیح و غلط، توضیح پاسخ‌ها و پیشنهاد مرور نمایش داده می‌شود.</div></div></div><div id="examArea" class="panel hidden"></div></section>
+<section id="worksheet" class="view hidden"><div class="section-head"><h2>📄 کاربرگ آموزشی و تمرین چاپی</h2><button class="primary no-print" onclick="window.print()">چاپ کاربرگ</button></div><div class="panel"><h3>کاربرگ درس چهارم و پنجم</h3><p>نام و نام خانوادگی: <b id="worksheetName">....................................</b>　 تاریخ: ....................</p><hr><h3>بخش اول ـ واژگان</h3><p>معنی واژه‌های زیر را بنویسید: <span class="arabic small">اَلْبيئَةُ ـ اَلتَّوازُنُ ـ اَلْخَبيرُ ـ اَلْفِئْرانُ ـ اَلْمُجيبُ ـ اَلْبَسَماتُ</span></p><p>واژه مناسب را بنویسید: ۱. تعادل: .......... ۲. پاسخ‌دهنده: .......... ۳. کشاورز: .......... ۴. لبخندها: ..........</p><h3>بخش دوم ـ ترجمه</h3><p class="arabic small">أَيُّ خَلَلٍ في نِظامِها يُؤَدّي إِلى تَخْريبِها وَمَوْتِ مَنْ فيها.</p><p>ترجمه: ....................................................................................</p><p class="arabic small">وَأَعِنّي في دُروسي وَأَنِرْ عَقْلي وَقَلْبي.</p><p>ترجمه: ....................................................................................</p><h3>بخش سوم ـ قواعد</h3><p>۱. مفعول مطلق و نوع آن را در جمله زیر مشخص کنید: <span class="arabic small">اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفاراً صادِقاً.</span></p><p>۲. منادا را مشخص کنید: <span class="arabic small">يا أَيُّهَا الْأَوْلادُ الْمُؤَدَّبونَ.</span></p><p>۳. تفاوت «أَيُّها» و «أَيَّتُها» چیست؟ ............................................</p><h3>بخش چهارم ـ درک مطلب</h3><p>چرا کشاورز با از بین بردن بوم‌ها به تعادل طبیعت آسیب زد؟</p><p>............................................................................................</p></div></section>
+<section id="tutor" class="view hidden"><div class="section-head"><h2>💡 معلم خصوصی و راهنمای رفع اشکال</h2><span class="muted">پاسخ‌گویی آموزشی آفلاین</span></div><div class="panel"><p>سؤال خود را درباره مفعول مطلق، اسلوب ندا، واژگان یا متن دو درس بنویس.</p><textarea id="tutorInput" rows="3" placeholder="مثلاً تفاوت مفعول مطلق تأکیدی و نوعی چیست؟"></textarea><button class="primary" style="margin-top:9px" onclick="askTutor()">دریافت توضیح</button><div id="tutorAnswer" class="rule hidden"></div></div></section>
+<section id="reports" class="view hidden"><div class="section-head"><h2>🏆 کارنامه و تحلیل پیشرفت</h2></div><div class="stats"><div class="stat"><strong id="reportTests">۰</strong><small>آزمون ثبت‌شده</small></div><div class="stat"><strong id="reportAvg">۰</strong><small>میانگین درصد</small></div><div class="stat"><strong id="reportGames">۰</strong><small>بازی انجام‌شده</small></div><div class="stat"><strong id="reportPoints">۰</strong><small>امتیاز کل</small></div></div><div class="panel"><h3>سوابق آزمون</h3><div id="reportTable"></div><div class="btn-row no-print" style="margin-top:11px"><button class="primary" onclick="exportCSV()">دریافت گزارش CSV</button><button class="secondary" onclick="window.print()">چاپ کارنامه</button><button class="danger" onclick="resetProgress()">پاک کردن سوابق همین مرورگر</button></div></div><div class="panel"><h3>پیشنهاد هوشمند برای ادامه یادگیری</h3><div id="recommendation" class="muted">پس از انجام آزمون، پیشنهادهای جبرانی نمایش داده می‌شوند.</div></div></section>
+<section id="teacher" class="view hidden"><div class="section-head"><h2>👩‍🏫 پنل دبیر</h2><span class="muted">گزارش همین دستگاه</span></div><div class="panel"><p>برای مشاهده سوابق ثبت‌شده، رمز اولیه دبیر را وارد کنید: <b>۱۴۰۵</b> (قابل تغییر در فایل سامانه).</p><div class="grid2"><input id="teacherPin" type="password" placeholder="رمز دبیر"><button class="primary" onclick="openTeacher()">ورود به پنل دبیر</button></div><div id="teacherArea" class="hidden" style="margin-top:14px"><div class="success-note">پنل دبیر باز شد. داده‌های زیر از آزمون‌های ثبت‌شده در همین مرورگر خوانده می‌شوند.</div><div id="teacherStats"></div><div class="btn-row no-print"><button class="primary" onclick="exportCSV()">خروجی CSV</button><button class="secondary" onclick="window.print()">چاپ گزارش</button></div></div></div></section>
+<div class="footer">سامانه آموزشی درس چهارم و پنجم عربی، زبان قرآن (۳) ـ تهیه‌کننده: لیلا بیگی خردمند</div>
+</main></div></div>
+<div id="gameModal" class="modal"><div class="modalbox"><div class="modalhead"><h3 id="gameTitle">بازی آموزشی</h3><button class="ghost" onclick="closeModal()">✕ بستن</button></div><div id="gameBody"></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+let store=(()=>{try{return JSON.parse(localStorage.getItem("arabic12_l45")||'{"tests":[],"games":0,"points":0,"missed":[],"student":""}')}catch(e){return {tests:[],games:0,points:0,missed:[],student:""}}})();
+function save(){try{localStorage.setItem("arabic12_l45",JSON.stringify(store))}catch(e){}updateStats()}
+function enterApp(){let n=$("studentName").value.trim();if(!n){alert("لطفاً نام و نام خانوادگی دانش‌آموز را وارد کنید.");$("studentName").focus();return}store.student=n;save();$("gate").style.display="none";$("app").style.display="block";$("studentPill").textContent=n;$("welcome").textContent="سلام "+n+" عزیز! 🌟";$("worksheetName").textContent=n;showSection("home")}
+function showSection(id,btn){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));let b=btn||document.querySelector('.navbtn[data-section="'+id+'"]');if(b)b.classList.add("active");if(id==="vocab")renderVocab();if(id==="games")renderGames();if(id==="reports")renderReports()}
+function closeModal(){$("gameModal").classList.remove("show")}
+function openLesson(n){showSection("lessons");let d=$("lessonDetail");let title=n===4?"الدَّرْسُ الرّابِعُ ـ نِظامُ الطَّبيعَةِ":"الدَّرْسُ الْخامِسُ ـ يا إلهي";let blocks=n===4?[...lesson4Text,...story4]:poem5;let ex=n===4?lesson4Exercises:lesson5Exercises;d.innerHTML=`<h3>${title}</h3><div class="btn-row"><button class="secondary" onclick="renderText(${n})">متن و ترجمه</button><button class="secondary" onclick="showSection('vocab')">المعجم</button><button class="secondary" onclick="showSection('rules')">قواعد</button><button class="primary" onclick="startGame('${n===4?"grammar":"nida"}')">تمرین تعاملی</button></div><hr><h3>متن کامل درس</h3>${blocks.map((x,i)=>`<div class="arabic">${x}</div>${n===4?`<div class="translation">${lesson4Translations[i]||""}</div>`:""}`).join("")}<hr><h3>تمرین‌های درس</h3>${ex.map((e,i)=>`<div class="rule"><h4>${e.title}</h4>${e.items.map(x=>`<div class="arabic small">${x}</div>`).join("")}</div>`).join("")}`;}
+function renderVocab(){let l=$("vocabLesson").value,s=($("vocabSearch").value||"").toLowerCase();let a=vocab.filter(v=>(l==="all"||String(v.l)===l)&&(!s||(v.a+" "+v.m).toLowerCase().includes(s)));$("vocabList").innerHTML=a.map(v=>`<div class="word"><div><div class="ar">${v.a}</div><div class="meaning">${v.m}</div></div><span class="chip">درس ${v.l}</span></div>`).join("")||"<p>واژه‌ای پیدا نشد.</p>"}
+function renderText(n){let blocks=n===4?[...lesson4Text,...story4]:poem5;let tr=n===4?lesson4Translations:poemTranslations;$("textContent").innerHTML=`<h3>${n===4?"درس چهارم: نِظامُ الطَّبيعَةِ":"درس پنجم: يا إلهي"}</h3>${blocks.map((x,i)=>`<div class="arabic">${x}</div><div class="translation">${tr[i]||""}</div>`).join("")}<hr><h3>متن تکمیلی</h3>${n===4?`<div class="arabic">${nahj45}</div><div class="translation">نامه چهل‌وپنجم نهج‌البلاغه به عثمان بن حنیف؛ درباره عدالت، ساده‌زیستی و مسئولیت پیشوا.</div><div class="arabic">${fishText}</div><div class="translation">متن «السَّمَكُ الْمَدْفونُ» درباره نوعی ماهی آفریقایی است که هنگام خشکسالی زیر گل پنهان می‌شود.</div>`:`<div class="arabic">${nahj31}</div><div class="translation">ای فرزندم، خود را میان خویش و دیگری میزان قرار بده؛ برای دیگری همان را دوست بدار که برای خود دوست می‌داری.</div>`}`}
+function speakCurrentText(){if(!("speechSynthesis"in window)){alert("روخوانی در این مرورگر در دسترس نیست.");return}let u=new SpeechSynthesisUtterance($("textContent").innerText);u.lang="ar-SA";u.rate=.82;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function renderGames(){$("gameGrid").innerHTML=gameDefs.map(g=>`<button class="game-card" onclick="startGame('${g.id}')"><div class="ico">${g.icon}</div><h4>${g.name}</h4><p>${g.desc}</p></button>`).join("")}
+let gs={};
+function gameQuestions(t){if(["flash","match","memory","odd","vocab"].includes(t))return Q.filter(q=>q.cat==="vocab");if(["grammar","nida","verbs"].includes(t))return Q.filter(q=>q.cat==="grammar");if(["reading","poem"].includes(t))return Q.filter(q=>q.cat==="text");if(t==="translation"||t==="fill")return Q.filter(q=>q.cat==="translation");return Q}
+function gameQuestion(){let a=gameQuestions(gs.type);return a[Math.floor(Math.random()*a.length)]}
+function startGame(type){gs={type,round:0,score:0,locked:false,turn:0};$("gameTitle").textContent=gameDefs.find(g=>g.id===type).icon+" "+gameDefs.find(g=>g.id===type).name;$("gameModal").classList.add("show");renderGame()}
+function renderGame(){let t=gs.type,b=$("gameBody");
+if(t==="flash"){gs.cards=gs.cards||shuffle(vocab);gs.i=gs.i||0;let v=gs.cards[gs.i%gs.cards.length];b.innerHTML=`<p class="muted">کارت ${gs.i+1} ـ برای دیدن معنی لمس کن.</p><button class="panel" style="width:100%;min-height:160px" onclick="this.querySelector('.meaning').classList.toggle('hidden')"><div class="arabic center">${v.a}</div><div class="meaning hidden" style="color:#0f766e;font-size:17px">${v.m}</div></button><button class="primary" onclick="nextFlash()">کارت بعدی + مرور</button>`;return}
+if(t==="memory"){if(!gs.mem){let a=shuffle(vocab).slice(0,6);gs.mem={cards:shuffle(a.flatMap(v=>[{label:v.a,pair:v.a},{label:v.m,pair:v.a}])),open:[],done:[]}}let m=gs.mem;b.innerHTML=`<p>کارت‌های هم‌معنی را پیدا کن.</p><div class="memory-grid">${m.cards.map((c,i)=>`<button class="memory-card ${m.open.includes(i)||m.done.includes(i)?"opened":""}" onclick="flipMemory(${i})">${m.open.includes(i)||m.done.includes(i)?c.label:"؟"}</button>`).join("")}</div><p>جفت‌های پیدا شده: ${m.done.length/2} از ۶</p>`;return}
+if(t==="wheel"){b.innerHTML=`<div class="wheel">شانس!</div><p class="muted">گردونه را بچرخان تا سؤال تصادفی انتخاب شود.</p><button class="primary" onclick="spinWheel()">چرخاندن گردونه</button><div id="wheelQ"></div>`;return}
+if(t==="match"){let v=gs.word|| (gs.word=shuffle(vocab)[0]);let opts=shuffle([v,...shuffle(vocab.filter(x=>x.a!==v.a)).slice(0,3)]);b.innerHTML=`<p>معنی درست واژه زیر را انتخاب کن.</p><div class="arabic center">${v.a}</div>${opts.map(o=>`<button class="option" onclick="matchWord('${encodeURIComponent(v.a)}','${encodeURIComponent(o.a)}')">${o.m}</button>`).join("")}<div id="matchFeedback"></div>`;return}
+if(t==="puzzle"){let target="اَلْبيئَةُ تَعودُ إِلى حالَتِها الطَّبيعِيَّةِ",words=shuffle(target.split(" "));gs.target=target;gs.words=[];b.innerHTML=`<p>کلمات را به ترتیب درست انتخاب کن.</p><div class="btn-row">${words.map((w,i)=>`<button class="secondary" onclick="addWord('${encodeURIComponent(w)}')">${w}</button>`).join("")}</div><p id="built" class="arabic"></p><button class="primary" onclick="checkPuzzle()">بررسی</button><div id="puzzleFeedback"></div>`;return}
+if(t==="duel"){let q=gameQuestion();gs.q=q;b.innerHTML=`<span class="badge">نوبت بازیکن ${gs.turn%2+1}</span><div class="exam-question">${q.q}</div>${q.o.map((o,i)=>`<button class="option" onclick="duelAnswer(${i})">${o}</button>`).join("")}<div id="duelFeedback"></div>`;return}
+let q=gameQuestion();gs.q=q;let opts=t==="truefalse"?["درست","نادرست"]:q.o;
+if(t==="odd"){let sample=shuffle(vocab),wrong=sample[0].l===4?vocab.find(v=>v.l===5):vocab.find(v=>v.l===4),arr=shuffle([...sample.slice(0,3),wrong]);gs.odd=wrong.a;b.innerHTML=`<p>کدام واژه با سه واژه دیگر هم‌گروه نیست؟</p>${arr.map(x=>`<button class="option" onclick="oddPick('${encodeURIComponent(x.a)}')"><span class="arabic">${x.a}</span><br><small>${x.m}</small></button>`).join("")}<div id="oddFeedback"></div>`;return}
+if(t==="fill"){q=Q.filter(x=>x.cat==="translation")[Math.floor(Math.random()*Q.filter(x=>x.cat==="translation").length)];gs.q=q}
+b.innerHTML=`<p class="muted">مرحله ${gs.round+1} ـ امتیاز: ${gs.score}</p><div class="exam-question">${gs.q.q}</div>${(t==="truefalse"?["درست","نادرست"]:gs.q.o).map((o,i)=>`<button class="option" onclick="gameAnswer(${i})">${o}</button>`).join("")}<div id="gameFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">سؤال بعدی ←</button>`}
+function gameAnswer(i){if(gs.locked)return;gs.locked=true;let q=gs.q,good=i===q.a;if(good){gs.score+=10;store.points+=10}else if(q.cat==="vocab")store.missed.push(q.q);save();$("gameBody").querySelectorAll(".option").forEach((x,j)=>{if(j===q.a)x.classList.add("correct");else if(j===i)x.classList.add("wrong")});$("gameFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"آفرین! پاسخ درست است.":"پاسخ درست: "+q.o[q.a]}<br>${q.e}</div>`;$("gameNext").classList.remove("hidden")}
+function nextGame(){gs.round++;gs.locked=false;if(gs.round>=8){store.games++;store.points+=gs.score;save();$("gameBody").innerHTML=`<div class="result-big">${gs.score}</div><p class="muted" style="text-align:center">امتیاز این بازی</p><div class="success-note">بازی تمام شد و سابقه ثبت شد.</div><button class="primary" onclick="closeModal();renderReports()">پایان</button>`;return}renderGame()}
+function nextFlash(){gs.i++;store.games++;store.points+=5;save();renderGame()}
+function flipMemory(i){let m=gs.mem;if(m.done.includes(i)||m.open.includes(i)||m.open.length>=2)return;m.open.push(i);renderGame();if(m.open.length===2){let [a,b]=m.open;if(m.cards[a].pair===m.cards[b].pair){m.done.push(a,b);m.open=[];store.points+=5;save()}else setTimeout(()=>{m.open=[];renderGame()},800);if(m.done.length===12){store.games++;save();setTimeout(()=>$("gameBody").insertAdjacentHTML("beforeend",'<div class="success-note">همه جفت‌ها پیدا شد!</div>'),250)}}}
+function matchWord(a,b){let good=decodeURIComponent(a)===decodeURIComponent(b),v=vocab.find(x=>x.a===decodeURIComponent(a));$("matchFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"درست است!":"انتخاب نادرست است."} ${v.m}</div>`;if(good){store.points+=5;store.games++;save();gs.word=null;setTimeout(renderGame,850)}}
+function spinWheel(){gs.q=gameQuestion();$("wheelQ").innerHTML=`<div class="exam-question">${gs.q.q}</div>${gs.q.o.map((o,i)=>`<button class="option" onclick="wheelPick(${i})">${o}</button>`).join("")}<div id="wheelFeedback"></div>`}
+function wheelPick(i){let q=gs.q,good=i===q.a;$("wheelFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"برنده شدی!":"پاسخ درست: "+q.o[q.a]}<br>${q.e}</div>`;if(good){store.points+=10;store.games++;save()}}
+function addWord(w){gs.words.push(decodeURIComponent(w));$("built").textContent=gs.words.join(" ")}
+function checkPuzzle(){let good=gs.words.join(" ")===gs.target;$("puzzleFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"جمله درست ساخته شد!":"ترتیب جمله هنوز درست نیست."}</div>`;if(good){store.points+=15;store.games++;save()}}
+function oddPick(w){let good=decodeURIComponent(w)===gs.odd;$("oddFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"آفرین، واژه ناهماهنگ را پیدا کردی.":"یک بار دیگر دقت کن."}</div>`;if(good){store.points+=10;store.games++;save()}}
+function duelAnswer(i){let q=gs.q,good=i===q.a;$("duelFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"پاسخ درست؛ ۱۰ امتیاز":"پاسخ نادرست؛ جواب: "+q.o[q.a]}</div>`;if(good)store.points+=10;gs.turn++;store.games++;save();setTimeout(renderGame,1000)}
+function updateStats(){let avg=store.tests.length?Math.round(store.tests.reduce((a,x)=>a+x.pct,0)/store.tests.length):0;$("statTests").textContent=store.tests.length;$("statScore").textContent=store.points;$("statProgress").textContent=avg+"٪";$("reportTests").textContent=store.tests.length;$("reportGames").textContent=store.games;$("reportPoints").textContent=store.points;$("reportAvg").textContent=avg+"٪"}
+function examLabel(t){return ({mixed:"جامع دو درس",vocab:"واژگان",text:"متن و درک مطلب",grammar:"قواعد",translation:"ترجمه",lesson4:"درس چهارم",lesson5:"درس پنجم"})[t]||t}
+let exam={};
+function startExam(){let type=$("examType").value,level=$("examLevel").value,count=Number($("examCount").value),mins=Number($("examTime").value);let arr=Q.filter(q=>(type==="mixed"||(type==="lesson4"&&q.lesson===4)||(type==="lesson5"&&q.lesson===5)||q.cat===type)&&(level==="mixed"||q.level===level||(level==="medium"&&q.level==="easy")));if(arr.length<5)arr=Q.filter(q=>type==="mixed"||(type==="lesson4"&&q.lesson===4)||(type==="lesson5"&&q.lesson===5)||q.cat===type);let qs=shuffle(arr);while(qs.length<count)qs=qs.concat(shuffle(arr));qs=qs.slice(0,count);exam={type,level,qs,index:0,correct:0,answers:[],locked:false,seconds:mins*60,interval:null};$("examArea").classList.remove("hidden");renderExam();if(mins)exam.interval=setInterval(()=>{exam.seconds--;let t=$("examTimer");if(exam.seconds<=0){clearInterval(exam.interval);finishExam(true)}else if(t)t.textContent=Math.floor(exam.seconds/60)+":"+String(exam.seconds%60).padStart(2,"0")},1000)}
+function renderExam(){let q=exam.qs[exam.index];$("examArea").innerHTML=`<div class="modalhead"><h3>آزمون در حال اجرا</h3><span class="badge" id="examTimer">${exam.seconds?Math.floor(exam.seconds/60)+":"+String(exam.seconds%60).padStart(2,"0"):"بدون زمان"}</span></div><p class="muted">سؤال ${exam.index+1} از ${exam.qs.length} ـ پاسخ صحیح: ${exam.correct}</p><div class="progress"><i style="width:${exam.index/exam.qs.length*100}%"></i></div><div class="exam-question">${q.q}</div>${q.o.map((o,i)=>`<button class="option" onclick="answerExam(${i})">${o}</button>`).join("")}<div id="examFeedback"></div><button id="examNext" class="primary hidden" onclick="nextExam()">سؤال بعدی ←</button>`}
+function answerExam(i){if(exam.locked)return;exam.locked=true;let q=exam.qs[exam.index],good=i===q.a;if(good)exam.correct++;exam.answers.push({q:q.q,chosen:q.o[i],correct:q.o[q.a],good,explanation:q.e,cat:q.cat});$("examArea").querySelectorAll(".option").forEach((b,j)=>{if(j===q.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});$("examFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"آفرین، پاسخ درست است.":"پاسخ درست: "+q.o[q.a]}<br>${q.e}</div>`;$("examNext").classList.remove("hidden")}
+function nextExam(){exam.index++;exam.locked=false;if(exam.index>=exam.qs.length)finishExam();else renderExam()}
+function finishExam(timeout=false){if(exam.interval)clearInterval(exam.interval);let pct=Math.round(exam.correct/exam.qs.length*100);store.tests.unshift({name:store.student||"دانش‌آموز",date:new Date().toLocaleString("fa-IR"),type:exam.type,level:exam.level,total:exam.qs.length,correct:exam.correct,pct,answers:exam.answers});store.points+=exam.correct*5;exam.answers.filter(a=>!a.good).forEach(a=>store.missed.push(a.q));save();$("examArea").innerHTML=`<div class="result-big">${pct}٪</div><h3 style="text-align:center">${timeout?"زمان آزمون به پایان رسید.":"آزمون به پایان رسید."}</h3><p style="text-align:center">پاسخ درست: ${exam.correct} از ${exam.qs.length}</p><div class="success-note">نمره و تحلیل پاسخ‌ها در کارنامه ذخیره شد.</div>${exam.answers.map((a,i)=>`<div class="rule"><b>${i+1}. ${a.q}</b><p>پاسخ شما: ${a.chosen} | پاسخ درست: ${a.correct}</p><small>${a.explanation}</small></div>`).join("")}<button class="primary" onclick="showSection('reports')">مشاهده کارنامه</button>`}
+function renderReports(){updateStats();$("reportTable").innerHTML=store.tests.length?`<div class="table-wrap"><table><tr><th>تاریخ</th><th>نوع آزمون</th><th>تعداد سؤال</th><th>درست</th><th>درصد</th></tr>${store.tests.map(t=>`<tr><td>${t.date}</td><td>${examLabel(t.type)}</td><td>${t.total}</td><td>${t.correct}</td><td>${t.pct}٪</td></tr>`).join("")}</table></div>`:"<p class='muted'>هنوز آزمونی ثبت نشده است.</p>";$("recommendation").textContent=store.missed.length?"برای تسلط بیشتر، ابتدا واژگان و قواعدی را که در آزمون‌ها اشتباه پاسخ داده‌ای مرور کن؛ سپس یک آزمون متوسط انجام بده.":"هنوز خطای ثبت‌شده‌ای وجود ندارد. یک آزمون جامع انجام بده تا مسیر مرور شخصی‌سازی شود."}
+function exportCSV(){let rows=[["نام دانش‌آموز","تاریخ","نوع آزمون","تعداد سؤال","پاسخ صحیح","درصد"]];store.tests.forEach(t=>rows.push([t.name,t.date,examLabel(t.type),t.total,t.correct,t.pct]));let csv="\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="کارنامه_عربی_"+(store.student||"دانش‌آموز")+".csv";a.click();URL.revokeObjectURL(a.href)}
+function resetProgress(){if(confirm("همه سوابق آزمون و امتیازهای این مرورگر پاک شود؟")){store={tests:[],games:0,points:0,missed:[],student:store.student};save();renderReports()}}
+function openTeacher(){if($("teacherPin").value!=="1405"){alert("رمز دبیر نادرست است.");return}$("teacherArea").classList.remove("hidden");$("teacherStats").innerHTML=`<p><b>دانش‌آموز:</b> ${store.student||"ثبت نشده"}</p><p><b>تعداد آزمون:</b> ${store.tests.length} | <b>امتیاز:</b> ${store.points} | <b>بازی‌ها:</b> ${store.games}</p>`+($("reportTable").innerHTML||"");}
+function askTutor(){let q=$("tutorInput").value.trim();if(!q){alert("سؤال خود را بنویسید.");return}let a;if(/مفعول|مطلق|تأکید|نوعی/.test(q))a="مفعول مطلق مصدری از فعل جمله است. اگر بدون صفت یا مضاف‌الیه بیاید و بر انجام فعل تأکید کند، تأکیدی است؛ مانند «اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفاراً». اگر صفت یا مضاف‌الیه داشته باشد و چگونگی انجام فعل را نشان دهد، نوعی است؛ مانند «اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفاراً صادِقاً».";else if(/ندا|منادا|أَيّ|يا/.test(q))a="«يا» مهم‌ترین حرف نداست و اسم مورد خطاب «منادا» نام دارد. برای اسم بدون ال از «يا» استفاده می‌شود؛ اگر اسم ال داشته باشد، «يا أَيُّها» برای مذکر و «يا أَيَّتُها» برای مؤنث می‌آید.";else if(/توازن|طبیعت|بوم|موش|کشاورز|بيئة/.test(q))a="داستان درس چهارم نشان می‌دهد بوم‌ها از جوجه‌ها و موش‌های مزرعه تغذیه می‌کنند. کشاورز با کشتن بوم‌ها موجب افزایش موش‌ها و آسیب به سبزیجات شد. پیام درس، ضرورت شناخت روابط زیستی و حفظ تعادل طبیعت است.";else a="سؤال را درباره واژگان المعجم، ترجمه متن درس چهارم یا پنجم، مفعول مطلق یا اسلوب ندا دقیق‌تر مطرح کن. این راهنمای آفلاین بر محتوای همین دو درس تکیه دارد.";let el=$("tutorAnswer");el.classList.remove("hidden");el.innerHTML="<b>پاسخ راهنما:</b><p>"+a+"</p><small>راهنمای آفلاین؛ برای مباحث فراتر از این دو درس به دبیر مراجعه کن.</small>"}
+</script>
+
+<script>
+const vocab=[
+{l:4,a:"أَروني",m:"نشانم دهید؛ أَروا + نون وقاية + ي"},
+{l:4,a:"اَلِاسْتِقْرار",m:"آرامش و ثبات"},
+{l:4,a:"اِطَّلَعَ",m:"آگاهی یافت؛ مضارع: يَطَّلِعُ"},
+{l:4,a:"اَلْأَفْراخ",m:"جوجه‌ها؛ مفرد: اَلْفَرْخ"},
+{l:4,a:"اَلْإِكْثار",m:"بسیار گردانیدن؛ زیاده‌روی"},
+{l:4,a:"اَلْبيئَة",m:"محیط زیست"},
+{l:4,a:"تَعَرَّضَ",m:"در معرض قرار گرفت"},
+{l:4,a:"تَغَذّى",m:"تغذیه کرد؛ مضارع: يَتَغَذّى"},
+{l:4,a:"اَلتَّلَوُّث",m:"آلودگی"},
+{l:4,a:"اَلتَّوازُن",m:"تعادل"},
+{l:4,a:"اَلْحَقْل",m:"کشتزار؛ جمع: اَلْحُقول"},
+{l:4,a:"اَلْحَمْضِيَّة",m:"اسیدی"},
+{l:4,a:"اَلْخَبير",m:"کارشناس؛ جمع: اَلْخُبَراء"},
+{l:4,a:"اَلْخَضْراوات",m:"سبزیجات"},
+{l:4,a:"اَلْخَلَل",m:"نابسامانی، شکاف"},
+{l:4,a:"راقَبَ",m:"مراقبت کرد"},
+{l:4,a:"رَبّى",m:"پرورش داد؛ مضارع: يُرَبّي"},
+{l:4,a:"اَلسَّماحُ لِـ",m:"اجازه دادن به"},
+{l:4,a:"اَلْفِئْران",m:"موش‌ها؛ مفرد: اَلْفَأْرَة"},
+{l:4,a:"اَلْأَسْمِدَة",m:"کودها؛ مفرد: اَلسَّماد"},
+{l:4,a:"اَلْكائِنات",m:"موجودات"},
+{l:4,a:"اَلْمُزارِع",m:"کشاورز؛ برابر: اَلْفَلّاح"},
+{l:4,a:"اَلْمُهَدِّد",m:"تهدیدکننده"},
+{l:4,a:"مُؤْلِم",m:"دردآور"},
+{l:4,a:"هُناكَ",m:"آنجا؛ وجود دارد"},
+{l:4,a:"يَعيشُ بَعْضُها عَلى بَعْضٍ",m:"برخی از آن‌ها از یکدیگر تغذیه می‌کنند"},
+{l:4,a:"تَحَقَّقَ",m:"تحقق یافت"},
+{l:4,a:"تَعَدّى",m:"دست‌درازی کرد؛ مضارع: يَتَعَدّى"},
+{l:4,a:"قَرَّرَ",m:"تصمیم گرفت"},
+{l:5,a:"أَنِرْ",m:"روشن کن؛ أَنارَ، يُنيرُ"},
+{l:5,a:"اَلِانْشِراح",m:"شادمانی، فراخی"},
+{l:5,a:"اَلْبَسَمات",m:"لبخندها؛ مفرد: اَلْبَسْمَة"},
+{l:5,a:"اِحْمِني",m:"از من نگهداری کن؛ حَمى، يَحْمي"},
+{l:5,a:"أَعِنّي",m:"مرا یاری کن؛ أَعانَ، يُعينُ"},
+{l:5,a:"اَلْمُجيب",m:"پاسخ‌دهنده"},
+{l:5,a:"اَلْحَظّ",m:"بخت"}
+];
+const lesson4Text=[
+"تَوازُنُ الطَّبيعَةِ جَميلٌ. خَلَقَ اللّٰهُ لِلطَّبيعَةِ نِظاماً يَحْكُمُ جَميعَ الْمَوْجوداتِ مِنْ نَباتٍ وَحَيَوانٍ وَكَائِناتٍ أُخْرى يَعيشُ بَعْضُها عَلى بَعْضٍ؛ فَيَتَحَقَّقُ التَّوازُنُ وَالِاسْتِقْرارُ فيها.",
+"وَأَيُّ خَلَلٍ في نِظامِها يُؤَدّي إِلى تَخْريبِها وَمَوْتِ مَنْ فيها.",
+"وَمِنْ مُهَدِّداتِ نِظامِ الطَّبيعَةِ: «تَلَوُّثُ الْهَواءِ الَّذي يُسَبِّبُ أَمْطاراً حَمْضِيَّةً»، وَ«الْإِكْثارُ في اسْتِخْدامِ الْمُبيداتِ الزِّراعِيَّةِ وَالْأَسْمِدَةِ الْكيمياوِيَّةِ»، وَ«إيجادُ النُّفاياتِ الصِّناعِيَّةِ وَالْمَنْزِلِيَّةِ».",
+"فَيَتِمُّ التَّوازُنُ في الطَّبيعَةِ مِنْ خِلالِ وُجودِ رَوابِطَ مُتَداخِلَةٍ بَيْنَ الْكائِناتِ الْحَيَّةِ وَبيئَتِها، وَلٰكِنْ ظَلَمَ الْإِنْسانُ الطَّبيعَةَ في نَشاطاتِهِ الَّتي تُؤَدّي إِلى اخْتِلالِ هٰذا التَّوازُنِ ظُلْماً واسِعاً!"
+];
+const lesson4Translations=[
+"تعادل طبیعت زیباست. خداوند برای طبیعت نظامی آفریده است که همه موجودات از گیاه و حیوان و جانداران دیگر را دربرمی‌گیرد؛ برخی از آن‌ها از یکدیگر تغذیه می‌کنند و در نتیجه تعادل و پایداری در طبیعت برقرار می‌شود.",
+"هرگونه نابسامانی در نظام طبیعت به ویرانی آن و مرگ موجودات آن می‌انجامد.",
+"از تهدیدکننده‌های نظام طبیعت می‌توان به آلودگی هوا که باران‌های اسیدی ایجاد می‌کند، زیاده‌روی در استفاده از آفت‌کش‌های کشاورزی و کودهای شیمیایی و ایجاد زباله‌های صنعتی و خانگی اشاره کرد.",
+"تعادل طبیعت از راه وجود روابط درهم‌تنیده میان موجودات زنده و محیط آن‌ها برقرار می‌شود؛ اما انسان با فعالیت‌هایی که به برهم خوردن این تعادل می‌انجامد، بسیار به طبیعت ستم کرده است."
+];
+const story4=[
+"وَالآنَ لِنَقْرَأْ هٰذِهِ الْقِصَّةَ قِراءَةً دَقيقَةً لِكَيْ نَطَّلِعَ عَلى أَفْعالِ الْإِنْسانِ الْمُخَرِّبَةِ لِلْبيئَةِ:",
+"يُحْكى أَنَّ مُزارِعاً كانَتْ لَهُ مَزْرَعَةٌ كَبيرَةٌ فيها خَضْراواتٌ وَأَشْجارٌ كَثيرَةٌ. وَكانَ يُرَبّي في مَزْرَعَتِهِ أَنْواعَ الطُّيورِ. ذاتَ يَوْمٍ لاحَظَ الْمُزارِعُ أَنَّ عَدَدَ أَفْراخِ الطُّيورِ يَنْقُصُ تَدْريجِيّاً. بَدَأَ الْمُزارِعُ يُفَكِّرُ في سَبَبِ ذٰلِكَ وَيُراقِبُ الْمَزْرَعَةَ لَيْلاً وَنَهاراً؛ فَلاحَظَ أَنَّ عَدَداً مِنَ الْبُوماتِ تَسْكُنُ قُرْبَ الْمَزْرَعَةِ، فَتَهْجُمُ عَلَى الْأَفْراخِ هُجوماً كَبيراً وَتَأْكُلُها. فَقَرَّرَ الْمُزارِعُ التَّخَلُّصَ مِنْها، وَهٰكَذا فَعَلَ.",
+"وَبَعْدَ شُهورٍ شاهَدَ الْمُزارِعُ أَنَّ الْخَضْراواتِ بِالْمَزْرَعَةِ تَتَعَرَّضُ لِلْأَكْلِ وَالتَّلَفِ؛ وَلَمّا راقَبَ الْأَمْرَ مُراقَبَةً شَديدَةً، لاحَظَ أَنَّ مَجْموعَةً كَبيرَةً مِنْ فِئْرانِ الْحَقْلِ تَهْجُمُ عَلَى الْخَضْراواتِ وَتَأْكُلُها.",
+"أَخَذَ الْمُزارِعُ يُفَكِّرُ: «لِماذا ازْدادَ عَدَدُ فِئْرانِ الْحَقْلِ ازْدِياداً كَبيراً؟!» فَذَهَبَ إِلى خَبيرِ الزِّراعَةِ وَاسْتَشارَهُ. فَقالَ لَهُ الْخَبيرُ: «كَيْفَ يَكونُ ذٰلِكَ، وَهُناكَ بُوماتٌ كَثيرَةٌ في مِنْطَقَتِكُمْ؟!» قالَ لَهُ الْمُزارِعُ: «إِنّي تَخَلَّصْتُ مِنَ الْبُوماتِ بِقَتْلِ الْكَثيرِ مِنْها».",
+"قالَ الْخَبيرُ: «إِنَّكَ تَعَدَّيْتَ عَلى نِظامِ الطَّبيعَةِ تَعَدِّيَ الظّالِمينَ؛ فَالْبُوماتُ كانَتْ تَتَغَذّى عَلى فِئْرانِ الْحَقْلِ إِضافَةً إِلَى الْأَفْراخِ. وَبَعْدَ التَّخَلُّصِ مِنْ أَكْثَرِ الْبُوماتِ ازْدادَ عَدَدُ فِئْرانِ الْحَقْلِ. كانَ الْواجِبُ عَلَيْكَ تَصْحيحَ هٰذا الْخَطَإِ بِالْحِفاظِ عَلى طُيورِكَ لا بِقَتْلِ الْبُوماتِ؛ فَإِنِ اسْتَمَرَّتِ الْحالَةُ هٰكَذا، فَسَتُشاهِدُ مَشاكِلَ جَديدَةً في الْبيئَةِ الَّتي تَعيشُ فيها مُشاهَدَةً مُؤْلِمَةً».",
+"وَهٰكَذا قَرَّرَ الْمُزارِعُ الْحِفاظَ عَلَى الْأَفْراخِ وَالسَّماحَ لِلْبُوماتِ بِدُخولِ مَزْرَعَتِهِ. فَازْدادَ عَدَدُها مَرَّةً أُخْرى، وَأَكَلَتْ فِئْرانَ الْحَقْلِ، وَعادَتِ الْبيئَةُ إِلى حالَتِها الطَّبيعِيَّةِ."
+];
+const poem5=[
+"يا إِلٰهي، يا إِلٰهي — يا مُجيبَ الدَّعَواتِ",
+"اِجْعَلِ الْيَوْمَ سَعيداً — وَكَثيرَ الْبَرَكاتِ",
+"وَامْلَأِ الصَّدْرَ انْشِراحاً — وَفَمي بِالْبَسَماتِ",
+"وَأَعِنّي في دُروسي — وَأَداءَ الْواجِباتِ",
+"وَأَنِرْ عَقْلي وَقَلْبي — بِالْعُلومِ النّافِعاتِ",
+"وَاجْعَلِ التَّوْفيقَ حَظّي — وَنَصيبي في الْحَياةِ",
+"وَامْلَأِ الدُّنْيا سَلاماً شامِلاً كُلَّ الْجِهاتِ",
+"وَاحْمِني وَاحْمِ بِلادي — مِنْ شُرورِ الْحادِثاتِ"
+];
+const poemTranslations=[
+"ای خدای من، ای خدای من؛ ای اجابت‌کننده دعاها.",
+"امروز را شاد و پربرکت قرار بده.",
+"سینه‌ام را سرشار از گشایش کن و دهانم را به لبخندها بیارای.",
+"در درس‌هایم یاری‌ام کن و در انجام تکالیف موفقم بدار.",
+"عقلم و دلم را با دانش‌های سودمند روشن کن.",
+"توفیق را بخت و بهره من در زندگی قرار بده.",
+"دنیا را سرشار از آرامشی فراگیر در همه جهت‌ها کن.",
+"مرا و کشورم را از بدی‌های حوادث حفظ کن."
+];
+const nahj45="أَمّا بَعْدُ، يا ابْنَ حُنَيْفٍ، فَقَدْ بَلَغَني أَنَّ رَجُلاً مِنْ فِتْيَةِ أَهْلِ الْبَصْرَةِ دَعاكَ إِلى مَأْدُبَةٍ فَأَسْرَعْتَ إِلَيْها. وَما ظَنَنْتُ أَنَّكَ تُجيبُ إِلى طَعامِ قَوْمٍ عائِلُهُمْ مَجْفُوٌّ وَغَنِيُّهُمْ مَدْعُوٌّ. أَلا وَإِنَّ لِكُلِّ مَأْمومٍ إِماماً يَقْتَدي بِهِ وَيَسْتَضيءُ بِنورِ عِلْمِهِ. أَلا وَإِنَّ إِمامَكُمْ قَدِ اكْتَفى مِنْ دُنْياهُ بِطِمْرَيْهِ وَمِنْ طُعْمِهِ بِقُرْصَيْهِ. أَلا وَإِنَّكُمْ لا تَقْدِرونَ عَلى ذٰلِكَ وَلٰكِنْ أَعينوني بِوَرَعٍ وَاجْتِهادٍ وَعِفَّةٍ وَسَدادٍ.";
+const fishText="يُوجَدُ نَوْعٌ مِنَ الْأَسْماكِ في إِفْريقيا يَسْتُرُ نَفْسَهُ عِنْدَ الْجَفافِ في غِلافٍ مِنَ الْمَوادِّ الْمُخاطِيَّةِ الَّتي تَخْرُجُ مِنْ فَمِهِ، وَيَدْفِنُ نَفْسَهُ تَحْتَ الطّينِ، ثُمَّ يَنامُ نَوْماً عَميقاً أَكْثَرَ مِنْ سَنَةٍ. وَلا يَحْتاجُ إِلى الْماءِ وَالطَّعامِ وَالْهَواءِ احْتِياجَ الْأَحْياءِ؛ وَيَعيشُ داخِلَ حُفْرَةٍ صَغيرَةٍ في انْتِظارِ نُزولِ الْمَطَرِ، حَتّى يَخْرُجَ مِنَ الْغِلافِ خُروجاً عَجيباً. أَمّا الصَّيّادونَ الْإِفْريقِيّونَ فَيَذْهَبونَ إِلى مَكانِ اخْتِفائِهِ قَبْلَ نُزولِ الْمَطَرِ وَيَحْفِرونَ التُّرابَ الْجافَّ لِصَيْدِهِ.";
+const nahj31="يا بُنَيَّ، اجْعَلْ نَفْسَكَ ميزاناً فيما بَيْنَكَ وَبَيْنَ غَيْرِكَ؛ فَأَحْبِبْ لِغَيْرِكَ ما تُحِبُّ لِنَفْسِكَ، وَاكْرَهْ لَهُ ما تَكْرَهُ لِنَفْسِكَ، وَلا تَظْلِمْ كَما لا تُحِبُّ أَنْ تُظْلَمَ؛ وَأَحْسِنْ كَما تُحِبُّ أَنْ يُحْسَنَ إِلَيْكَ، وَاسْتَقْبِحْ مِنْ نَفْسِكَ ما تَسْتَقْبِحُ مِنْ غَيْرِكَ، وَلا تَقُلْ ما لا تُحِبُّ أَنْ يُقالَ لَكَ.";
+const lesson4Exercises=[
+{title:"تمرین ۱: واژه مناسب از المعجم",items:["أَنْواعٌ مِنَ النَّباتاتِ الَّتي يَتَغَذّى الْإِنْسانُ بِها.","أَرْضٌ واسِعَةٌ خَضْراءُ تُزْرَعُ فيها أَنْواعُ الْمَحاصيلِ.","عالِمٌ مُتَخَصِّصٌ بِأُمورِ مِهْنَةٍ أَوْ عَمَلٍ أَوْ بَرْنامَجٍ.","مَوادُّ كيمياوِيَّةٌ وَطَبيعِيَّةٌ لِتَقْوِيَةِ التُّرابِ الضَّعيفِ.","حَيَوانٌ صَغيرٌ يَعيشُ تَحْتَ الْأَرْضِ وَيَنْقُلُ داءَ الطّاعونِ."]},
+{title:"تمرین ۲: متن نهج‌البلاغه و ترجمه",items:[nahj45,"موضوع: نامه چهل‌وپنجم نهج‌البلاغه به عثمان بن حنیف، کارگزار امام علی(ع) در بصره.","پرسش‌ها: نون وقایه را در متن پیدا کنید؛ کلمات زیرخط‌دار را اعراب‌گذاری کنید؛ واژه‌ای بر وزن «أَفْعَلْتَ» و واژه‌ای بر وزن «اِفْتِعال» بیابید؛ نوع فعل «لا تَقْدِرونَ» و صیغه آن را مشخص کنید."]},
+{title:"تمرین ۳: ترجمه صورت‌های فعل",items:["قَدْ أَرْسَلَ / سَوْفَ يُرْسِلُ / أَرْسِلوا / إِرْسال / مُرْسِلونَ","اِنْتَبَهَ / سَتَنْتَبِهونَ / اِنْتَبِهوا / اِنْتِباه / مُنْتَبِهينَ","اِنْسَحَبْتُمْ / لا يَنْسَحِبُ / لا تَنْسَحِبْ / اِنْسِحاب / مُنْسَحِب","ما اسْتَرْجَعَ / يَسْتَرْجِعُ / لا تَسْتَرْجِعي / اسْتِرْجاع / مُسْتَرْجِع","ما جادَلَ / لَمْ يُجادِلْ / لا تُجادِلوا / مُجادَلَة / مُجادِلينَ","تَذَكَّرَ / يَتَذَكَّرَانِ / تَذَكَّرْ / تَذَكُّر / مُتَذَكِّرات","تَناصَروا / يَتَناصَرونَ / تَناصَروا / تَناصُر / مُتَناصِرينَ"]},
+{title:"تمرین ۴: عملیات ریاضی به عربی",items:["٩ + ٤ = ١٣ : تِسْعَةٌ زائِدُ أَرْبَعَةٍ يُساوي ثَلاثَةَ عَشَرَ.","٧ × ٥ = ٣٥ : سَبْعَةٌ في خَمْسَةٍ يُساوي خَمْسَةً وَثَلاثينَ.","٤٠ ÷ ٤ = ١٠ : أَرْبَعونَ تَقْسيمٌ عَلى أَرْبَعَةٍ يُساوي عَشَرَةً.","٩٦ − ١٦ = ٨٠ : سِتَّةٌ وَتِسْعونَ ناقِصُ سِتَّةَ عَشَرَ يُساوي ثَمانينَ.","٦٨ − ١١ = ٥٧ : ثَمانِيَةٌ وَسِتّونَ ناقِصُ أَحَدَ عَشَرَ يُساوي سَبْعَةً وَخَمْسينَ.","٢١ + ٦٢ = ٨٣ : واحِدٌ وَعِشْرونَ زائِدُ اثْنَيْنِ وَسِتّينَ يُساوي ثَلاثَةً وَثَمانينَ."]},
+{title:"تمرین ۵: تشخیص نقش و اعراب",items:["إِنَّ اللّٰهَ غافِرُ ذُنوبِ التّائِبينَ.","لا شَيْءَ أَحَبُّ إِلَى السِّجْنِ مِنَ اللِّسانِ.","الْحَياةُ مُسْتَمِرَّةٌ سَواءٌ ضَحِكْتَ أَمْ بَكَيْتَ.","مَنْ لَمْ يُؤَدِّبْهُ الْوالِدانِ صَغيراً يُؤَدِّبْهُ الزَّمانُ.","يَهْتَمُّ الْمُواطِنونَ الْفَهيمونَ بِنَظافَةِ الْبيئَةِ اهْتِماماً بالِغاً.","لا يَتْرُكُ الصَّديقُ صَديقَهُ بِسَبَبِ زَلَّةٍ أَوْ عَيْبٍ فيهِ؛ لِأَنَّهُ لا يُوجَدُ أَحَدٌ كامِلٌ إِلّا اللّٰهُ.","يَرى الْمُتَشائِمُ الصُّعوبَةَ في كُلِّ فُرْصَةٍ؛ أَمّا الْمُتَفائِلُ فَيَرى الْفُرْصَةَ في كُلِّ صُعوبَةٍ."]},
+{title:"تمرین ۶: ترجمه متن پرندگان و تحلیل",items:["بَعْضُ الطُّيورِ قَدْ تَلْجَأُ إِلى حِيَلٍ لِطَرْدِ مُفْتَرِسِها عَنْ عُشِّها، وَمِنْ هٰذِهِ الْحِيَلِ أَنَّ أَحَدَ الطُّيورِ حينَ يَرى حَيَواناً مُفْتَرِساً قَريباً مِنْ عُشِّهِ، يَتَظاهَرُ أَمامَهُ بِأَنَّ جَناحَهُ مَكْسورٌ، فَيَتْبَعُ الْحَيَوانُ الْمُفْتَرِسُ هٰذِهِ الْفَريسَةَ، وَيَبْتَعِدُ عَنِ الْعُشِّ ابْتِعاداً كَثيراً. وَعِنْدَما يَتَأَكَّدُ الطّائِرُ مِنْ خِداعِ الْعَدُوِّ وَابْتِعادِهِ مِنْ عُشِّهِ وَإِنْقاذِ حَياةِ فِراخِهِ مِنَ الْمَوْتِ يَطيرُ بَغْتَةً طَيَراناً سَريعاً.","کلمات راهنما: لَجَأَ: پناه برد؛ الْحِيَل: چاره‌اندیشی‌ها؛ الْمُفْتَرِس: درنده؛ الْمَكْسور: شکسته؛ تَبِعَ: تعقیب کرد؛ تَأَكَّدَ مِنْ: مطمئن شد؛ الْخِداع: نیرنگ."]},
+{title:"تمرین ۷: تعیین محل اعرابی",items:["إِنّا فَتَحْنا لَكَ فَتْحاً مُبيناً. (الفَتْح: ١)","إِنّا نَحْنُ نَزَّلْنا عَلَيْكَ الْقُرْآنَ تَنْزيلاً. (الْإِنْسان: ٢٣)","يَنْقُصُ كُلُّ شَيْءٍ بِالْإِنْفاقِ إِلَّا الْعِلْمَ؛ فَإِنَّهُ يَزيدُ.","يَعيشُ الْبَخيلُ في الدُّنْيا عَيْشَ الْفُقَراءِ وَيُحاسَبُ في الْآخِرَةِ مُحاسَبَةَ الْأَغْنِياءِ."]},
+{title:"تمرین ۸: متن السمك المدفون و پرسش‌ها",items:[fishText,"۱. أَيْنَ يُوجَدُ هٰذا السَّمَكُ؟ ۲. كَمْ مُدَّةً يَنامُ السَّمَكُ الْمَدْفونُ؟ ۳. فيمَ يَسْتُرُ السَّمَكُ الْمَدْفونُ نَفْسَهُ؟ ۴. كَيْفَ يَصْنَعُ السَّمَكُ الْمَدْفونُ الْمَوادَّ الْمُخاطِيَّةَ؟ ۵. ما اسْمُ الْقارَّةِ الَّتي يَعيشُ فيها؟ ۶. مَنْ يَحْفِرُ التُّرابَ الْجافَّ لِصَيْدِهِ؟ ۷. لِماذا يَحْفِرُ الصَّيّادونَ الْأَفارِقَةُ التُّرابَ الْجافَّ؟ ۸. مَتى يَسْتُرُ السَّمَكُ الْمَدْفونُ نَفْسَهُ؟","۹. برای واژه‌های «دَخَلَ، فَوْقَ، أَمْوات، يَموتُ، صُعود» متضاد و برای «غِذاء، يَروحُ، عام، يَرْقُدُ» مترادف پیدا کنید. ۱۰. مفعول مطلق، مضاف‌الیه، صفت و جار و مجرور را در متن بیابید. ۱۱. اسم‌های جمع سالم و مکسر را پیدا کنید. ۱۲. نوع فعل «يَسْتُرُ» و صیغه آن را بنویسید؛ آیا لازم است یا متعدی؟"]}
+];
+const lesson5Exercises=[
+{title:"تمرین ۱: واژه مناسب از المعجم",items:["اَلَّذي يَتَقَبَّلُ الدُّعاءَ وَهُوَ مِنْ أَسْماءِ اللّٰهِ الْحُسْنى.","اَلشُّعورُ بِالْفَرَحِ وَالسُّرورِ كَثيراً.","ضَحِكٌ خَفيفٌ بِلا صَوْتٍ.","جَعَلَ فيهِ نوراً.","ساعَدَ، وَنَصَرَ."]},
+{title:"تمرین ۲: متن نهج‌البلاغه و پرسش‌ها",items:[nahj31,"موضوع: نامه سی‌ویکم نهج‌البلاغه، از سفارش امام علی(ع) به فرزندش امام حسن(ع).","پرسش‌ها: محل اعرابی «نَفْس» در «نَفْسَكَ» و «نَفْسِكَ» چیست؟ نوع فعل «تَكْرَهُ» و صیغه آن چیست؟ «ميزاناً» معرفه است یا نکره؟ فعل «لا تَقُلْ» لازم است یا متعدی؟ فعل «أَحْسِنْ» از کدام باب است؟ دو فعل امر از متن بنویسید."]},
+{title:"تمرین ۳: ترجمه صورت‌های فعل رَجَعَ",items:["هُوَ قَدْ رَجَعَ؛ هُوَ قَدْ يَرْجِعُ؛ هُوَ لا يَرْجِعُ؛ هُوَ كانَ قَدْ رَجَعَ؛ هُوَ يُريدُ أَنْ يَرْجِعَ؛ رَجاءً، اِرْجِعْ؛ مِنْ فَضْلِكَ، لا تَرْجِعْ؛ هُوَ سَيَرْجِعُ؛ هُوَ سَوْفَ يَرْجِعُ؛ هُوَ لَنْ يَرْجِعَ؛ هُوَ لَمْ يَرْجِعْ؛ هُوَ ما رَجَعَ؛ إِنْ تَرْجِعْ أَرْجِعْ؛ هُوَ كانَ يَرْجِعُ."]},
+{title:"تمرین ۴: تحلیل صرفی و اعرابی",items:["اَلرَّجُلُ الْعَلّامَةُ تَحَدَّثَ مَعَ جَميعِ الطُّلّابِ في الْمَدْرَسَةِ.","تَذْهَبُ الْمُعَلِّمَةُ إِلَى الْمَكْتَبَةِ.","واژه‌های زیر را تحلیل کنید: اَلرَّجُلُ، الْعَلّامَةُ، تَحَدَّثَ، الطُّلّابِ، الْمَدْرَسَةِ، تَذْهَبُ، الْمُعَلِّمَةُ، الْمَكْتَبَةِ."]},
+{title:"تمرین ۵: مفرد و جمع صحیح",items:["أُعْجوبَةٌ ـ عَجائِبُ؛ عاصِمَةٌ ـ عَواصِمُ؛ شَجَرَةٌ ـ شَجَراتٌ؛ فَريسَةٌ ـ فَرائِسُ؛ صَفْحَةٌ ـ صُحُفٌ؛ بَرْنامَجٌ ـ بَرامِجُ؛ حَفْلَةٌ ـ مَحافِلُ؛ خَبيرٌ ـ خُبَراءُ؛ عَجوزٌ ـ عَجائِزُ؛ تِمْثالٌ ـ أَمْثالٌ؛ ميزانٌ ـ أَوْزانٌ؛ لِباسٌ ـ أَلْبِسَةٌ؛ دُعاءٌ ـ أَدْعِيَةٌ؛ قَدَمٌ ـ أَقْدامٌ؛ شَهْرٌ ـ شُهورٌ؛ أَكْبَرُ ـ كِبارٌ؛ فَمٌ ـ أَفْواهٌ؛ حَيٌّ ـ حَيّاتٌ."]},
+{title:"تمرین ۶: تشخیص منادا و محل اعرابی",items:["يا أَيُّهَا النّاسُ اعْبُدوا رَبَّكُمُ الَّذي خَلَقَكُمْ. (الْبَقَرَة: ٢١)","يا إِبْليسُ ما لَكَ أَلّا تَكونَ مَعَ السّاجِدينَ. (الْحِجْر: ٣٢)","يا عِباديَ الَّذينَ آمَنوا إِنَّ أَرْضي واسِعَةٌ. (الْعَنْكَبوت: ٥٦)","قالَ رَسولُ اللّٰهِ: يا عَلِيُّ، سَيِّدُ الْكَلامِ الْقُرْآنُ.","يا مَنْ بِدُنْياهُ اشْتَغَلْ قَدْ غَرَّهُ طولُ الْأَمَلِ؛ الْمَوْتُ يَأْتي بَغْتَةً وَالْقَبْرُ صُنْدوقُ الْعَمَلِ.","السَّلامُ عَلَيْكَ يا رَسولَ اللّٰهِ؛ يا نَبِيَّ الرَّحْمَةِ."]},
+{title:"تمرین ۷: ترجمه واژه‌ها و صورت‌ها",items:["يَسْمَحُ: اجازه می‌دهد؛ لَنْ يَسْمَحَ؛ لِيَسْمَحْ.","تَكْتُمُ: پنهان می‌کنی؛ لا تَكْتُمْ؛ اُكْتُمْ.","يُقَلِّدُ: تقلید می‌کند؛ الْمُقَلِّد؛ الْمُقَلَّد.","رَفَعَ: برداشت؛ ما رَفَعَ؛ قَدْ رَفَعَ.","ساعَدَ: کمک کرد؛ يُساعِدُ؛ ساعِدْ.","يَصْنَعُ: می‌سازد؛ لا يَصْنَعُ؛ لَمْ يَصْنَعْ.","دَرَّسَ: درس داد؛ يُدَرِّسُ؛ اَلتَّدْريس.","كَتَبَ: نوشت؛ اَلْكاتِب؛ اَلْمَكْتوب.","عَلِمَ: دانست؛ اَلْأَعْلَم؛ اَلْعَلّامَة.","صَبَرَ: صبر کرد؛ اَلصّابِر؛ اَلصَّبّار.","عَبَدَ: عبادت کرد؛ اَلْمَعابِد؛ اَلْمَعْبود.","اَلْأَصْغَرُ: کوچک‌تر؛ اَلصُّغْرى؛ اَلْأَصاغِر."]}
+];
+const gameDefs=[
+{id:"flash",icon:"🃏",name:"فلش‌کارت هوشمند",desc:"مرور سریع واژه و معنی"},
+{id:"match",icon:"🔗",name:"وصل‌کردنی",desc:"تطبیق واژه عربی و معنی فارسی"},
+{id:"fill",icon:"✍️",name:"کلمه گمشده",desc:"تکمیل عبارت و جای خالی"},
+{id:"hunter",icon:"🎯",name:"شکارچی پاسخ",desc:"پیدا کردن پاسخ درست"},
+{id:"quiz",icon:"🏁",name:"مسابقه چهارگزینه‌ای",desc:"رقابت با سؤال‌های متنوع"},
+{id:"truefalse",icon:"✅",name:"درست یا نادرست",desc:"تشخیص صحت عبارت‌ها"},
+{id:"puzzle",icon:"🧩",name:"پازل جمله",desc:"مرتب‌سازی واژه‌های جمله"},
+{id:"memory",icon:"🧠",name:"حافظه طلایی",desc:"پیدا کردن کارت‌های هم‌معنی"},
+{id:"wheel",icon:"🎡",name:"گردونه شانس",desc:"انتخاب تصادفی مأموریت"},
+{id:"odd",icon:"🕵️",name:"کارآگاه کلمه",desc:"کشف واژه ناهماهنگ"},
+{id:"reading",icon:"📖",name:"درک مطلب",desc:"پرسش از متن درس‌ها"},
+{id:"grammar",icon:"⚙️",name:"آزمایشگاه قواعد",desc:"تشخیص مفعول مطلق"},
+{id:"nida",icon:"📣",name:"منادایاب",desc:"تشخیص حرف ندا و منادا"},
+{id:"translation",icon:"🌍",name:"مترجم کوچک",desc:"انتخاب ترجمه درست جمله"},
+{id:"verbs",icon:"🔠",name:"کارگاه فعل",desc:"تمرین صورت‌های فعل و مصدر"},
+{id:"poem",icon:"🎼",name:"شعرخوانی و تکمیل",desc:"تکمیل واژه‌های شعر یا إلهي"},
+{id:"duel",icon:"⚔️",name:"نبرد دانایی",desc:"رقابت دو نفره نوبتی"},
+{id:"daily",icon:"⭐",name:"چالش روزانه",desc:"مأموریت ترکیبی امروز"}
+];
+const Q=[
+{cat:"vocab",lesson:4,level:"easy",q:"معنی «اَلتَّوازُن» چیست؟",o:["تعادل","آلودگی","کشاورز","جوجه‌ها"],a:0,e:"اَلتَّوازُن یعنی تعادل."},
+{cat:"vocab",lesson:4,level:"easy",q:"«اَلْبيئَة» به چه معناست؟",o:["محیط زیست","کشتزار","کارشناس","کود"],a:0,e:"اَلْبيئَة یعنی محیط زیست."},
+{cat:"vocab",lesson:4,level:"easy",q:"مفرد «اَلْأَفْراخ» کدام است؟",o:["اَلْفَرْخ","اَلْفَأْرَة","اَلْحَقْل","اَلْخَبير"],a:0,e:"مفرد الأفراخ، الفرخ است."},
+{cat:"vocab",lesson:4,level:"medium",q:"«اَلْخَبير» چه معنایی دارد؟",o:["کارشناس","موش","سبزیجات","آرامش"],a:0,e:"اَلْخَبير یعنی کارشناس."},
+{cat:"vocab",lesson:4,level:"medium",q:"«اَلْأَسْمِدَة» چیست؟",o:["کودها","آلودگی‌ها","جوجه‌ها","لبخندها"],a:0,e:"مفرد آن السماد است؛ یعنی کود."},
+{cat:"vocab",lesson:4,level:"medium",q:"«تَعَدّى» در متن به چه معناست؟",o:["دست‌درازی کرد","مراقبت کرد","پرورش داد","تحقق یافت"],a:0,e:"تعدّى یعنی دست‌درازی کرد."},
+{cat:"vocab",lesson:4,level:"hard",q:"مضارع «رَبّى» کدام است؟",o:["يُرَبّي","يَتَعَدّى","يَطَّلِعُ","يَتَغَذّى"],a:0,e:"رَبّى ـ يُرَبّي."},
+{cat:"vocab",lesson:4,level:"hard",q:"«يَعيشُ بَعْضُها عَلى بَعْضٍ» یعنی چه؟",o:["برخی از آن‌ها از یکدیگر تغذیه می‌کنند","همه در یک مکان زندگی می‌کنند","طبیعت از بین می‌رود","کشاورز مراقبت می‌کند"],a:0,e:"این عبارت به رابطه تغذیه‌ای موجودات اشاره دارد."},
+{cat:"vocab",lesson:5,level:"easy",q:"«اَلْمُجيب» به چه معناست؟",o:["پاسخ‌دهنده","لبخند","بخت","فراخی"],a:0,e:"المجيب یعنی پاسخ‌دهنده."},
+{cat:"vocab",lesson:5,level:"easy",q:"«اَلْبَسَمات» یعنی چه؟",o:["لبخندها","دعاها","درس‌ها","برکت‌ها"],a:0,e:"مفرد آن البسمة است."},
+{cat:"vocab",lesson:5,level:"medium",q:"«اَلِانْشِراح» چه معنایی دارد؟",o:["شادمانی و فراخی","پاسخ‌گویی","نگهداری","آلودگی"],a:0,e:"الانشراح یعنی شادمانی و فراخی."},
+{cat:"vocab",lesson:5,level:"medium",q:"«أَعِنّي» در شعر یعنی چه؟",o:["مرا یاری کن","مرا روشن کن","از من نگهداری کن","امروز را شاد کن"],a:0,e:"أَعِنّي یعنی مرا یاری کن."},
+{cat:"vocab",lesson:5,level:"hard",q:"«أَنِرْ» از کدام فعل است؟",o:["أَنارَ ـ يُنيرُ","أَعانَ ـ يُعينُ","حَمى ـ يَحْمي","رَبّى ـ يُرَبّي"],a:0,e:"أنر امر از أنار ـ ينير است."},
+{cat:"text",lesson:4,level:"easy",q:"موضوع اصلی درس چهارم چیست؟",o:["نظام طبیعت و تعادل آن","تاریخ شهرها","آداب سفر","ورزش"],a:0,e:"عنوان درس چهارم «نِظامُ الطَّبيعَةِ» است."},
+{cat:"text",lesson:4,level:"easy",q:"چه چیزی تعادل طبیعت را برقرار می‌کند؟",o:["روابط متداخل میان موجودات زنده و محیطشان","از بین بردن همه شکارچیان","افزایش زباله‌ها","قطع درختان"],a:0,e:"متن به روابط متداخل میان موجودات و محیط اشاره می‌کند."},
+{cat:"text",lesson:4,level:"medium",q:"چرا تعداد موش‌های مزرعه پس از کشتن بوم‌ها افزایش یافت؟",o:["بوم‌ها از موش‌های مزرعه تغذیه می‌کردند","موش‌ها غذای کشاورز بودند","باران زیاد شد","کشاورز کود پاشید"],a:0,e:"بوم‌ها شکارچی موش‌ها بودند و حذف آن‌ها تعادل را برهم زد."},
+{cat:"text",lesson:4,level:"medium",q:"کشاورز پس از گفت‌وگو با کارشناس چه تصمیمی گرفت؟",o:["حفاظت از جوجه‌ها و اجازه ورود بوم‌ها","کشتن موش‌ها با سم","ترک مزرعه","قطع درختان"],a:0,e:"او به حفظ جوجه‌ها و اجازه ورود بوم‌ها تصمیم گرفت."},
+{cat:"text",lesson:4,level:"hard",q:"پیام اصلی داستان کشاورز چیست؟",o:["دخالت ناآگاهانه در طبیعت می‌تواند تعادل را برهم بزند","همه پرندگان برای کشاورزی زیان‌آورند","موش‌ها هیچ نقشی ندارند","هر مشکل را باید با حذف یک گونه حل کرد"],a:0,e:"داستان اهمیت شناخت روابط زیستی و حفظ تعادل را نشان می‌دهد."},
+{cat:"text",lesson:5,level:"easy",q:"شعر «يا إلهي» خطاب به چه کسی است؟",o:["خداوند","کشاورز","معلم","دوست"],a:0,e:"شاعر خداوند را خطاب قرار می‌دهد."},
+{cat:"text",lesson:5,level:"medium",q:"در شعر از خداوند چه درخواستی می‌شود؟",o:["توفیق در درس‌ها، روشنایی عقل و قلب و سلامت","ثروت فراوان و خانه بزرگ","پیروزی در مسابقه ورزشی","سفر به سرزمین‌های دور"],a:0,e:"شعر دعا برای روزی پربرکت، کمک در درس‌ها و صلح و سلامت است."},
+{cat:"text",lesson:5,level:"hard",q:"در نامه ۳۱ نهج‌البلاغه، امام علی(ع) چه توصیه‌ای می‌کند؟",o:["برای دیگران همان را بخواه که برای خود می‌خواهی","تنها به منافع خود فکر کن","از دیگران دوری کن","در گفتار سخت‌گیر باش"],a:0,e:"متن بر انصاف و رعایت حق دیگران تأکید دارد."},
+{cat:"grammar",lesson:4,level:"easy",q:"مفعول مطلق از چه نوع کلمه‌ای ساخته می‌شود؟",o:["مصدر","حرف جر","ضمیر","اسم اشاره"],a:0,e:"مفعول مطلق مصدری از فعل جمله است."},
+{cat:"grammar",lesson:4,level:"medium",q:"در «اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفاراً»، نوع مفعول مطلق چیست؟",o:["تأکیدی","نوعی","حال","تمییز"],a:0,e:"مصدر بدون صفت یا مضاف‌الیه بر انجام فعل تأکید می‌کند."},
+{cat:"grammar",lesson:4,level:"medium",q:"در «اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفاراً صادِقاً»، «صادِقاً» چه نقشی دارد؟",o:["صفت مفعول مطلق","فاعل","مضاف‌الیه","منادا"],a:0,e:"صادقاً صفت مفعول مطلق نوعی است."},
+{cat:"grammar",lesson:4,level:"hard",q:"کدام گزینه تعریف مفعول مطلق نوعی است؟",o:["مصدر همراه صفت یا مضاف‌الیه که نوع انجام فعل را بیان می‌کند","مصدر بدون وابسته برای تأکید","اسم پس از حرف ندا","اسم مجرور به حرف جر"],a:0,e:"مفعول مطلق نوعی کیفیت یا چگونگی انجام فعل را بیان می‌کند."},
+{cat:"grammar",lesson:5,level:"easy",q:"مهم‌ترین حرف ندا در زبان عربی چیست؟",o:["يا","في","مِن","إلى"],a:0,e:"حرف ندای اصلی «يا» است."},
+{cat:"grammar",lesson:5,level:"medium",q:"در «يا طالِبُ، تَعالَ»، منادا کدام است؟",o:["طالِبُ","يا","تَعالَ","هیچ‌کدام"],a:0,e:"طالب کسی است که مورد خطاب قرار گرفته است."},
+{cat:"grammar",lesson:5,level:"medium",q:"«أَيُّها» برای کدام جنس به کار می‌رود؟",o:["مذکر","مؤنث","هر دو به یک شکل","جمع مکسر فقط"],a:0,e:"أَيُّها برای مذکر و أَيَّتُها برای مؤنث است."},
+{cat:"grammar",lesson:5,level:"hard",q:"اگر منادا دارای «ال» باشد، کدام ساختار به کار می‌رود؟",o:["يا أَيُّها / يا أَيَّتُها","يا + ال مستقیم","مِن + اسم","إلى + اسم"],a:0,e:"برای منادای دارای ال از أيها و أيتها استفاده می‌شود."},
+{cat:"translation",lesson:4,level:"easy",q:"ترجمه «تَوازُنُ الطَّبيعَةِ جَميلٌ» چیست؟",o:["تعادل طبیعت زیباست","طبیعت نابود شد","کشاورز تصمیم گرفت","آلودگی هوا زیاد است"],a:0,e:"توازن: تعادل؛ الطبيعة: طبیعت."},
+{cat:"translation",lesson:4,level:"medium",q:"ترجمه «فَقَرَّرَ الْمُزارِعُ التَّخَلُّصَ مِنْها» کدام است؟",o:["پس کشاورز تصمیم گرفت از آن‌ها خلاص شود","کشاورز به مزرعه بازگشت","کارشناس از او پرسید","پرندگان از مزرعه رفتند"],a:0,e:"قرر: تصمیم گرفت؛ المزارع: کشاورز."},
+{cat:"translation",lesson:5,level:"easy",q:"«وَأَعِنّي في دُروسي» یعنی چه؟",o:["و مرا در درس‌هایم یاری کن","و قلبم را روشن کن","و کشورم را حفظ کن","و امروز را شاد کن"],a:0,e:"أعني: مرا یاری کن؛ دروسي: درس‌هایم."},
+{cat:"translation",lesson:5,level:"medium",q:"«وَاحْمِني وَاحْمِ بِلادي مِنْ شُرورِ الْحادِثاتِ» یعنی چه؟",o:["مرا و کشورم را از بدی‌های حوادث حفظ کن","جهان را از دانش پُر کن","به من در درس‌ها کمک کن","امروز را پربرکت کن"],a:0,e:"احمني: از من نگهداری کن؛ بلادي: کشورم."},
+{cat:"grammar",lesson:4,level:"hard",q:"در «اِسْتَغْفَرْتُ اللّٰهَ اسْتِغْفارَ الصّالِحينَ»، «الصالحين» چیست؟",o:["مضاف‌الیه","صفت","فاعل","مبتدا"],a:0,e:"الصالحين مضاف‌الیه برای استغفار است."},
+{cat:"grammar",lesson:5,level:"hard",q:"در «اللّٰهُمَّ» چه اتفاقی افتاده است؟",o:["لفظ جلاله به صورت منادا آمده و حرف ندا در ساخت آن حذف شده","اسم مجرور شده است","فعل امر ساخته شده است","مفعول مطلق آمده است"],a:0,e:"اللهم یکی از دو صورت منادای لفظ جلاله است."},
+{cat:"text",lesson:4,level:"hard",q:"«فَسَتُشاهِدُ مَشاكِلَ جَديدَةً» در داستان چه مفهومی دارد؟",o:["پس مشکلات تازه‌ای را مشاهده خواهی کرد","پس تعادل بازمی‌گردد","کشاورز از مزرعه خارج می‌شود","بوم‌ها جوجه‌ها را می‌خورند"],a:0,e:"ستشاهد: مشاهده خواهی کرد."},
+{cat:"text",lesson:5,level:"medium",q:"در شعر «وَأَنِرْ عَقْلي وَقَلْبي»، درخواست شاعر چیست؟",o:["عقلم و دلم را روشن کن","لبخندهایم را زیاد کن","کشورم را حفظ کن","روز را پربرکت کن"],a:0,e:"أنر: روشن کن؛ عقلي وقلبي: عقل و قلبم."},
+{cat:"vocab",lesson:4,level:"hard",q:"«اَلْخَضْراوات» چه معنایی دارد؟",o:["سبزیجات","کودها","موش‌ها","موجودات"],a:0,e:"الخضراوات یعنی سبزیجات."},
+{cat:"vocab",lesson:4,level:"hard",q:"«اَلْحَقْل» و جمع آن کدام است؟",o:["کشتزار؛ الحقول","کارشناس؛ الخبراء","موجود؛ الكائنات","جوجه؛ الأفراخ"],a:0,e:"الحقل یعنی کشتزار و جمع آن الحقول است."},
+{cat:"vocab",lesson:5,level:"hard",q:"«اِحْمِني» از کدام فعل است؟",o:["حَمى ـ يَحْمي","أَعارَ ـ يُعيرُ","أَنارَ ـ يُنيرُ","أَعانَ ـ يُعينُ"],a:0,e:"احمني از حمى ـ يحمي است."},
+{cat:"translation",lesson:4,level:"hard",q:"ترجمه «وَأَيُّ خَلَلٍ في نِظامِها يُؤَدّي إِلى تَخْريبِها» چیست؟",o:["هرگونه نابسامانی در نظام آن به ویرانی‌اش می‌انجامد","تعادل طبیعت بسیار زیباست","کشاورز مراقبت کرد","موش‌ها از مزرعه رفتند"],a:0,e:"خلل: نابسامانی؛ يؤدي إلى: می‌انجامد به."},
+{cat:"translation",lesson:5,level:"hard",q:"ترجمه «وَاجْعَلِ التَّوْفيقَ حَظّي وَنَصيبي في الْحَياةِ» چیست؟",o:["و توفیق را بخت و بهره من در زندگی قرار بده","و جهان را سرشار از آرامش کن","و از حوادث نگهداری کن","و مرا در درس‌ها یاری کن"],a:0,e:"اجعل: قرار بده؛ التوفيق: توفیق؛ نصيبي: بهره‌ام."}
+];
+</script>
+
+
+<script>
+const TF=[
+{lesson:4,cat:"text",s:"بوم‌ها از موش‌های مزرعه تغذیه می‌کنند.",truth:true,e:"در متن گفته شده بوم‌ها علاوه بر جوجه‌ها از موش‌های مزرعه نیز تغذیه می‌کردند."},
+{lesson:4,cat:"text",s:"کشاورز با کشتن بوم‌ها تعادل طبیعت را حفظ کرد.",truth:false,e:"کشتن بوم‌ها باعث افزایش موش‌های مزرعه و برهم خوردن تعادل شد."},
+{lesson:4,cat:"vocab",s:"«اَلْبيئَة» به معنای محیط زیست است.",truth:true,e:"البيئة یعنی محیط زیست."},
+{lesson:4,cat:"vocab",s:"«اَلْخَبير» به معنای کشاورز است.",truth:false,e:"الخبير یعنی کارشناس؛ المزارع یعنی کشاورز."},
+{lesson:5,cat:"grammar",s:"«أَيُّها» برای مذکر و «أَيَّتُها» برای مؤنث است.",truth:true,e:"قاعده اسلوب ندا همین تفاوت را بیان می‌کند."},
+{lesson:5,cat:"grammar",s:"در «يا طالِبُ»، کلمه «يا» منادا است.",truth:false,e:"يا حرف ندا و طالب منادا است."},
+{lesson:4,cat:"grammar",s:"مفعول مطلق مصدر است.",truth:true,e:"مفعول مطلق مصدری از فعل جمله است."},
+{lesson:5,cat:"text",s:"شعر «يا إلهي» از خداوند یاری در درس‌ها و روشنایی عقل و قلب را می‌خواهد.",truth:true,e:"این درخواست‌ها در بیت‌های شعر آمده است."},
+{lesson:5,cat:"vocab",s:"«اَلْمُجيب» به معنای لبخندها است.",truth:false,e:"المجيب یعنی پاسخ‌دهنده؛ البسمات یعنی لبخندها."},
+{lesson:4,cat:"text",s:"آلودگی هوا و استفاده بیش از اندازه از آفت‌کش‌ها از تهدیدهای نظام طبیعت‌اند.",truth:true,e:"این موارد در متن درس چهارم نام برده شده‌اند."}
+];
+const verbQ=[
+{cat:"grammar",lesson:4,level:"easy",q:"مصدر «أَرْسَلَ» کدام است؟",o:["إِرْسال","اِنْسِحاب","تَذَكُّر","اِسْتِرْجاع"],a:0,e:"أرسل ـ يرسل ـ إرسال."},
+{cat:"grammar",lesson:4,level:"medium",q:"ماضی «اِنْتِباه» کدام است؟",o:["اِنْتَبَهَ","تَذَكَّرَ","أَرْسَلَ","اِسْتَرْجَعَ"],a:0,e:"مصدر انتباه از فعل انتبه است."},
+{cat:"grammar",lesson:5,level:"medium",q:"مضارع «أَعانَ» کدام است؟",o:["يُعينُ","يُنيرُ","يَحْمي","يُرَبّي"],a:0,e:"أعان ـ يعين."},
+{cat:"grammar",lesson:5,level:"hard",q:"«أَنِرْ» صیغه کدام فعل است؟",o:["امر مفرد مذکر","ماضی مفرد غایب","مضارع جمع","نهی مخاطب"],a:0,e:"أنر فعل امر از أنار ـ ينير است."},
+{cat:"grammar",lesson:5,level:"hard",q:"امر «رَجَعَ» برای مخاطب مفرد مذکر چیست؟",o:["اِرْجِعْ","يَرْجِعُ","رَجَعَ","لَنْ يَرْجِعَ"],a:0,e:"امر فعل رجع: اِرْجِعْ."}
+];
+Q.push(...verbQ);
+function startGame(type){if(type==="vocab")type="flash";gs={type,round:0,score:0,locked:false,turn:0};let def=gameDefs.find(g=>g.id===type);$("gameTitle").textContent=def.icon+" "+def.name;$("gameModal").classList.add("show");renderGame()}
+function gameQuestions(t){if(["flash","match","memory","odd"].includes(t))return Q.filter(q=>q.cat==="vocab");if(t==="nida")return Q.filter(q=>q.cat==="grammar"&&q.lesson===5);if(t==="grammar")return Q.filter(q=>q.cat==="grammar"&&q.lesson===4);if(t==="verbs")return verbQ;if(t==="reading")return Q.filter(q=>q.cat==="text");if(t==="poem")return Q.filter(q=>q.cat==="text"&&q.lesson===5);if(t==="translation"||t==="fill")return Q.filter(q=>q.cat==="translation");return Q}
+function gameQuestion(){let a=gameQuestions(gs.type);return a[Math.floor(Math.random()*a.length)]}
+function renderGame(){
+ let t=gs.type,b=$("gameBody");
+ if(t==="truefalse"){let x=TF[Math.floor(Math.random()*TF.length)];gs.tf=x;gs.q={q:"درست یا نادرست: "+x.s,o:["درست","نادرست"],a:x.truth?0:1,e:x.e};b.innerHTML=`<div class="exam-question">${gs.q.q}</div>${gs.q.o.map((o,i)=>`<button class="option" onclick="gameAnswer(${i})">${o}</button>`).join("")}<div id="gameFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">سؤال بعدی</button>`;return}
+ if(t==="fill"){gs.fill=shuffle(vocab)[0];b.innerHTML=`<p class="muted">معنی فارسی زیر را به واژه عربی تبدیل کن.</p><div class="exam-question">${gs.fill.m}</div><input id="fillWord" type="text" placeholder="واژه عربی را با اعراب یا بدون اعراب بنویس"><button class="primary" style="margin-top:9px" onclick="checkGameFill()">بررسی پاسخ</button><div id="fillFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">واژه بعدی</button>`;return}
+ if(t==="verbs"){gs.q=verbQ[Math.floor(Math.random()*verbQ.length)];b.innerHTML=`<div class="exam-question">${gs.q.q}</div>${gs.q.o.map((o,i)=>`<button class="option" onclick="gameAnswer(${i})">${o}</button>`).join("")}<div id="gameFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">سؤال بعدی</button>`;return}
+ if(t==="nida"){let q=Q.filter(x=>x.cat==="grammar"&&x.lesson===5)[Math.floor(Math.random()*Q.filter(x=>x.cat==="grammar"&&x.lesson===5).length)];gs.q=q;b.innerHTML=`<div class="exam-question">${q.q}</div>${q.o.map((o,i)=>`<button class="option" onclick="gameAnswer(${i})">${o}</button>`).join("")}<div id="gameFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">سؤال بعدی</button>`;return}
+ if(t==="poem"){let q=Q.filter(x=>x.cat==="text"&&x.lesson===5)[Math.floor(Math.random()*Q.filter(x=>x.cat==="text"&&x.lesson===5).length)];gs.q=q;b.innerHTML=`<div class="arabic center">${poem5[Math.floor(Math.random()*poem5.length)]}</div><div class="exam-question">${q.q}</div>${q.o.map((o,i)=>`<button class="option" onclick="gameAnswer(${i})">${o}</button>`).join("")}<div id="gameFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">بیت بعدی</button>`;return}
+ renderGameOriginal.call(null);
+}
+const renderGameOriginal=renderGame;
+function checkGameFill(){let v=gs.fill,ans=normArabic($("fillWord").value),good=ans===normArabic(v.a);$("fillFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"آفرین، درست است.":"پاسخ درست: "+v.a}<br>${v.m}</div>`;if(good){gs.score+=10;store.points+=10;save()}$("gameNext").classList.remove("hidden")}
+function normArabic(s){return (s||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g,"").trim()}
+function gameAnswer(i){if(gs.locked)return;gs.locked=true;let q=gs.q,good=i===q.a;if(good){gs.score+=10;store.points+=10}else if(q.cat==="vocab")store.missed.push(q.q);save();$("gameBody").querySelectorAll(".option").forEach((x,j)=>{if(j===q.a)x.classList.add("correct");else if(j===i)x.classList.add("wrong")});$("gameFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"آفرین! پاسخ درست است.":"پاسخ درست: "+q.o[q.a]}<br>${q.e}</div>`;$("gameNext").classList.remove("hidden")}
+function startExam(){let type=$("examType").value,level=$("examLevel").value,count=Number($("examCount").value),mins=Number($("examTime").value),format=$("examFormat").value;let arr=Q.filter(q=>(type==="mixed"||(type==="lesson4"&&q.lesson===4)||(type==="lesson5"&&q.lesson===5)||q.cat===type)&&(level==="mixed"||q.level===level||(level==="medium"&&q.level==="easy")));if(arr.length<5)arr=Q.filter(q=>type==="mixed"||(type==="lesson4"&&q.lesson===4)||(type==="lesson5"&&q.lesson===5)||q.cat===type);let qs=shuffle(arr);while(qs.length<count)qs=qs.concat(shuffle(arr));qs=qs.slice(0,count);if(format==="tf"){let tfs=TF.filter(x=>type==="mixed"||(type==="lesson4"&&x.lesson===4)||(type==="lesson5"&&x.lesson===5)||x.cat===type);if(!tfs.length)tfs=TF;qs=Array.from({length:count},()=>{let x=tfs[Math.floor(Math.random()*tfs.length)];return {kind:"tf",q:x.s,o:["درست","نادرست"],a:x.truth?0:1,e:x.e,cat:x.cat,lesson:x.lesson}})}else if(format==="fill"){let vs=vocab.filter(v=>type==="mixed"||(type==="lesson4"&&v.l===4)||(type==="lesson5"&&v.l===5)||type==="vocab");qs=Array.from({length:count},()=>{let v=vs[Math.floor(Math.random()*vs.length)];return {kind:"fill",q:"واژه عربی مناسب برای این معنی را بنویس: "+v.m,expected:v.a,e:"پاسخ: "+v.a,cat:"vocab",lesson:v.l}})}else{qs=qs.map(q=>({...q,kind:"mcq"}));if(format==="mixed")qs=qs.map((q,i)=>i%4===1?({...q,kind:"tf",o:["درست","نادرست"],a:0,e:q.e}):i%4===3?({...q,kind:"fill",expected:q.o[q.a],q:"پاسخ را بنویس: "+q.q}):q)}exam={type,level,format,qs,index:0,correct:0,answers:[],locked:false,seconds:mins*60,interval:null};$("examArea").classList.remove("hidden");renderExam();if(mins)exam.interval=setInterval(()=>{exam.seconds--;let t=$("examTimer");if(exam.seconds<=0){clearInterval(exam.interval);finishExam(true)}else if(t)t.textContent=Math.floor(exam.seconds/60)+":"+String(exam.seconds%60).padStart(2,"0")},1000)}
+function renderExam(){let q=exam.qs[exam.index],body="";if(q.kind==="fill")body=`<input id="examFill" type="text" placeholder="پاسخ خود را بنویسید"><button class="primary" style="margin-top:8px" onclick="answerExamFill()">ثبت پاسخ</button>`;else body=q.o.map((o,i)=>`<button class="option" onclick="answerExam(${i})">${o}</button>`).join("");$("examArea").innerHTML=`<div class="modalhead"><h3>آزمون در حال اجرا</h3><span class="badge" id="examTimer">${exam.seconds?Math.floor(exam.seconds/60)+":"+String(exam.seconds%60).padStart(2,"0"):"بدون زمان"}</span></div><p class="muted">سؤال ${exam.index+1} از ${exam.qs.length} ـ پاسخ صحیح: ${exam.correct}</p><div class="progress"><i style="width:${exam.index/exam.qs.length*100}%"></i></div><div class="exam-question">${q.q}</div>${body}<div id="examFeedback"></div><button id="examNext" class="primary hidden" onclick="nextExam()">سؤال بعدی ←</button>`}
+function answerExam(i){if(exam.locked)return;exam.locked=true;let q=exam.qs[exam.index],good=i===q.a;recordExamAnswer(q,q.o[i],q.o[q.a],good)}
+function answerExamFill(){if(exam.locked)return;exam.locked=true;let q=exam.qs[exam.index],answer=$("examFill").value.trim(),good=normArabic(answer)===normArabic(q.expected);recordExamAnswer(q,answer,q.expected,good)}
+function recordExamAnswer(q,chosen,correct,good){if(good)exam.correct++;exam.answers.push({q:q.q,chosen:chosen||"—",correct:correct||"—",good,explanation:q.e,cat:q.cat});$("examFeedback").innerHTML=`<div class="feedback ${good?"good":"bad"}">${good?"آفرین، پاسخ درست است.":"پاسخ پیشنهادی: "+correct}<br>${q.e}</div>`;$("examNext").classList.remove("hidden")}
+function finishExam(timeout=false){if(exam.interval)clearInterval(exam.interval);let pct=Math.round(exam.correct/exam.qs.length*100);store.tests.unshift({name:store.student||"دانش‌آموز",date:new Date().toLocaleString("fa-IR"),type:exam.type,level:exam.level,format:exam.format,total:exam.qs.length,correct:exam.correct,pct,answers:exam.answers});store.points+=exam.correct*5;exam.answers.filter(a=>!a.good).forEach(a=>store.missed.push(a.q));save();$("examArea").innerHTML=`<div class="result-big">${pct}٪</div><h3 style="text-align:center">${timeout?"زمان آزمون به پایان رسید.":"آزمون به پایان رسید."}</h3><p style="text-align:center">پاسخ درست: ${exam.correct} از ${exam.qs.length}</p><div class="success-note">نمره و تحلیل پاسخ‌ها در کارنامه ذخیره شد.</div>${exam.answers.map((a,i)=>`<div class="rule"><b>${i+1}. ${a.q}</b><p>پاسخ شما: ${a.chosen} | پاسخ درست: ${a.correct}</p><small>${a.explanation}</small></div>`).join("")}<button class="primary" onclick="showSection('reports')">مشاهده کارنامه</button>`}
+</script>
+
+
+<script>
+window.renderGame=function(){
+ let t=gs.type,b=$("gameBody");
+ if(t==="flash"){gs.cards=gs.cards||shuffle(vocab);gs.i=gs.i||0;let v=gs.cards[gs.i%gs.cards.length];b.innerHTML=`<p class="muted">کارت ${gs.i+1} ـ برای دیدن معنی لمس کن.</p><button class="panel" style="width:100%;min-height:160px" onclick="this.querySelector('.meaning').classList.toggle('hidden')"><div class="arabic center">${v.a}</div><div class="meaning hidden" style="color:#0f766e;font-size:17px">${v.m}</div></button><button class="primary" onclick="nextFlash()">کارت بعدی + مرور</button>`;return}
+ if(t==="memory"){if(!gs.mem){let a=shuffle(vocab).slice(0,6);gs.mem={cards:shuffle(a.flatMap(v=>[{label:v.a,pair:v.a},{label:v.m,pair:v.a}])),open:[],done:[]}}let m=gs.mem;b.innerHTML=`<p>کارت‌های هم‌معنی را پیدا کن.</p><div class="memory-grid">${m.cards.map((c,i)=>`<button class="memory-card ${m.open.includes(i)||m.done.includes(i)?"opened":""}" onclick="flipMemory(${i})">${m.open.includes(i)||m.done.includes(i)?c.label:"؟"}</button>`).join("")}</div><p>جفت‌های پیدا شده: ${m.done.length/2} از ۶</p>`;return}
+ if(t==="wheel"){b.innerHTML=`<div class="wheel">شانس!</div><p class="muted">گردونه را بچرخان تا سؤال تصادفی انتخاب شود.</p><button class="primary" onclick="spinWheel()">چرخاندن گردونه</button><div id="wheelQ"></div>`;return}
+ if(t==="match"){let v=gs.word||(gs.word=shuffle(vocab)[0]);let opts=shuffle([v,...shuffle(vocab.filter(x=>x.a!==v.a)).slice(0,3)]);b.innerHTML=`<p>معنی درست واژه زیر را انتخاب کن.</p><div class="arabic center">${v.a}</div>${opts.map(o=>`<button class="option" onclick="matchWord('${encodeURIComponent(v.a)}','${encodeURIComponent(o.a)}')">${o.m}</button>`).join("")}<div id="matchFeedback"></div>`;return}
+ if(t==="puzzle"){let target="اَلْبيئَةُ تَعودُ إِلى حالَتِها الطَّبيعِيَّةِ",words=shuffle(target.split(" "));gs.target=target;gs.words=[];b.innerHTML=`<p>کلمات را به ترتیب درست انتخاب کن.</p><div class="btn-row">${words.map(w=>`<button class="secondary" onclick="addWord('${encodeURIComponent(w)}')">${w}</button>`).join("")}</div><p id="built" class="arabic"></p><button class="primary" onclick="checkPuzzle()">بررسی</button><div id="puzzleFeedback"></div>`;return}
+ if(t==="duel"){let q=gameQuestion();gs.q=q;b.innerHTML=`<span class="badge">نوبت بازیکن ${gs.turn%2+1}</span><div class="exam-question">${q.q}</div>${q.o.map((o,i)=>`<button class="option" onclick="duelAnswer(${i})">${o}</button>`).join("")}<div id="duelFeedback"></div>`;return}
+ if(t==="truefalse"){let x=TF[Math.floor(Math.random()*TF.length)];gs.tf=x;gs.q={q:"درست یا نادرست: "+x.s,o:["درست","نادرست"],a:x.truth?0:1,e:x.e};b.innerHTML=`<div class="exam-question">${gs.q.q}</div>${gs.q.o.map((o,i)=>`<button class="option" onclick="gameAnswer(${i})">${o}</button>`).join("")}<div id="gameFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">سؤال بعدی</button>`;return}
+ if(t==="fill"){gs.fill=shuffle(vocab)[0];b.innerHTML=`<p class="muted">معنی فارسی زیر را به واژه عربی تبدیل کن.</p><div class="exam-question">${gs.fill.m}</div><input id="fillWord" type="text" placeholder="واژه عربی را با اعراب یا بدون اعراب بنویس"><button class="primary" style="margin-top:9px" onclick="checkGameFill()">بررسی پاسخ</button><div id="fillFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">واژه بعدی</button>`;return}
+ let q=gameQuestion();if(t==="verbs")q=verbQ[Math.floor(Math.random()*verbQ.length)];if(t==="nida"){let a=Q.filter(x=>x.cat==="grammar"&&x.lesson===5);q=a[Math.floor(Math.random()*a.length)]}if(t==="grammar"){let a=Q.filter(x=>x.cat==="grammar"&&x.lesson===4);q=a[Math.floor(Math.random()*a.length)]}if(t==="poem"){let a=Q.filter(x=>x.cat==="text"&&x.lesson===5);q=a[Math.floor(Math.random()*a.length)]}gs.q=q;
+ if(t==="odd"){let sample=shuffle(vocab),wrong=sample[0].l===4?vocab.find(v=>v.l===5):vocab.find(v=>v.l===4),arr=shuffle([...sample.slice(0,3),wrong]);gs.odd=wrong.a;b.innerHTML=`<p>کدام واژه با سه واژه دیگر هم‌گروه نیست؟</p>${arr.map(x=>`<button class="option" onclick="oddPick('${encodeURIComponent(x.a)}')"><span class="arabic">${x.a}</span><br><small>${x.m}</small></button>`).join("")}<div id="oddFeedback"></div>`;return}
+ let opts=q.o;b.innerHTML=`<p class="muted">مرحله ${gs.round+1} ـ امتیاز: ${gs.score}</p>${t==="poem"?`<div class="arabic center">${poem5[Math.floor(Math.random()*poem5.length)]}</div>`:""}<div class="exam-question">${q.q}</div>${opts.map((o,i)=>`<button class="option" onclick="gameAnswer(${i})">${o}</button>`).join("")}<div id="gameFeedback"></div><button id="gameNext" class="primary hidden" onclick="nextGame()">سؤال بعدی ←</button>`;
+};
+function startExam(){
+ let type=$("examType").value,level=$("examLevel").value,count=Number($("examCount").value),mins=Number($("examTime").value),format=$("examFormat").value;
+ let arr=Q.filter(q=>(type==="mixed"||(type==="lesson4"&&q.lesson===4)||(type==="lesson5"&&q.lesson===5)||q.cat===type)&&(level==="mixed"||q.level===level||(level==="medium"&&q.level==="easy")));
+ if(arr.length<5)arr=Q.filter(q=>type==="mixed"||(type==="lesson4"&&q.lesson===4)||(type==="lesson5"&&q.lesson===5)||q.cat===type);
+ let qs=shuffle(arr);while(qs.length<count)qs=qs.concat(shuffle(arr));qs=qs.slice(0,count);
+ if(format==="tf"){let tfs=TF.filter(x=>type==="mixed"||(type==="lesson4"&&x.lesson===4)||(type==="lesson5"&&x.lesson===5)||x.cat===type);if(!tfs.length)tfs=TF;qs=Array.from({length:count},()=>{let x=tfs[Math.floor(Math.random()*tfs.length)];return {kind:"tf",q:x.s,o:["درست","نادرست"],a:x.truth?0:1,e:x.e,cat:x.cat,lesson:x.lesson}})}
+ else if(format==="fill"){let vs=vocab.filter(v=>type==="mixed"||(type==="lesson4"&&v.l===4)||(type==="lesson5"&&v.l===5)||type==="vocab");if(!vs.length)vs=vocab;qs=Array.from({length:count},()=>{let v=vs[Math.floor(Math.random()*vs.length)];return {kind:"fill",q:"واژه عربی مناسب برای این معنی را بنویس: "+v.m,expected:v.a,e:"پاسخ: "+v.a,cat:"vocab",lesson:v.l}})}
+ else if(format==="mixed"){qs=qs.map((q,i)=>{if(i%4===1){let tfs=TF.filter(x=>type==="mixed"||(type==="lesson4"&&x.lesson===4)||(type==="lesson5"&&x.lesson===5)||x.cat===type);if(!tfs.length)tfs=TF;let x=tfs[Math.floor(Math.random()*tfs.length)];return {kind:"tf",q:x.s,o:["درست","نادرست"],a:x.truth?0:1,e:x.e,cat:x.cat,lesson:x.lesson}}if(i%4===3){let vs=vocab.filter(v=>type==="mixed"||(type==="lesson4"&&v.l===4)||(type==="lesson5"&&v.l===5)||type==="vocab");if(!vs.length)vs=vocab;let v=vs[Math.floor(Math.random()*vs.length)];return {kind:"fill",q:"واژه عربی مناسب برای این معنی را بنویس: "+v.m,expected:v.a,e:"پاسخ: "+v.a,cat:"vocab",lesson:v.l}}return {...q,kind:"mcq"}})}
+ else qs=qs.map(q=>({...q,kind:"mcq"}));
+ exam={type,level,format,qs,index:0,correct:0,answers:[],locked:false,seconds:mins*60,interval:null};$("examArea").classList.remove("hidden");renderExam();if(mins)exam.interval=setInterval(()=>{exam.seconds--;let t=$("examTimer");if(exam.seconds<=0){clearInterval(exam.interval);finishExam(true)}else if(t)t.textContent=Math.floor(exam.seconds/60)+":"+String(exam.seconds%60).padStart(2,"0")},1000);
+}
+</script>
+
+
+<script>
+const lesson4Verse="هٰذا خَلْقُ اللّٰهِ فَأَروني ماذا خَلَقَ الَّذينَ مِنْ دونِهِ. (لُقمان: ١١)";
+const lesson5Verse="رَبِّ اجْعَلْني مُقيمَ الصَّلاةِ وَمِنْ ذُرِّيَّتي رَبَّنا وَتَقَبَّلْ دُعاءِ. (إِبْراهيم: ٤٠)";
+const lesson5DhikrVerse="الَّذينَ آمَنوا وَتَطْمَئِنُّ قُلوبُهُمْ بِذِكْرِ اللّٰهِ أَلا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلوبُ. (الرَّعْد: ٢٨)";
+function openLesson(n){
+ showSection("lessons");
+ let title=n===4?"الدَّرْسُ الرّابِعُ ـ نِظامُ الطَّبيعَةِ":"الدَّرْسُ الْخامِسُ ـ يا إلهي";
+ let ex=n===4?lesson4Exercises:lesson5Exercises;
+ let blocks=n===4?[...lesson4Text,...story4]:poem5;
+ let verse=n===4?lesson4Verse:lesson5Verse;
+ let verseFa=n===4?"این آفرینش خداست؛ پس به من نشان دهید کسانی که غیر از او هستند چه آفریده‌اند؟":"پروردگارا، مرا و از فرزندانم برپادارنده نماز قرار بده؛ پروردگارا، دعایم را بپذیر.";
+ $("lessonDetail").innerHTML=`<h3>${title}</h3><div class="btn-row"><button class="secondary" onclick="renderText(${n})">متن و ترجمه</button><button class="secondary" onclick="showSection('vocab')">المعجم</button><button class="secondary" onclick="showSection('rules')">قواعد</button><button class="primary" onclick="startGame('${n===4?"grammar":"nida"}')">تمرین تعاملی</button></div><hr><h3>آیه آغازین درس</h3><div class="arabic">${verse}</div><div class="translation">${verseFa}</div>${n===4?`<h3>متن کامل درس</h3>${blocks.map((x,i)=>`<div class="arabic">${x}</div><div class="translation">${lesson4Translations[i]||""}</div>`).join("")}`:`<h3>شعر «يا إلهي»</h3>${blocks.map((x,i)=>`<div class="arabic">${x}</div><div class="translation">${poemTranslations[i]||""}</div>`).join("")}<div class="arabic">${lesson5DhikrVerse}</div><div class="translation">آنان که ایمان آورده‌اند و دل‌هایشان به یاد خدا آرامش می‌یابد؛ آگاه باشید که دل‌ها به یاد خدا آرامش می‌یابد.</div>`}<hr><h3>تمرین‌های درس</h3>${ex.map(e=>`<div class="rule"><h4>${e.title}</h4>${e.items.map(x=>`<div class="arabic small">${x}</div>`).join("")}</div>`).join("")}`;
+}
+function renderText(n){
+ let blocks=n===4?[...lesson4Text,...story4]:poem5;
+ let tr=n===4?lesson4Translations:poemTranslations;
+ let verse=n===4?lesson4Verse:lesson5Verse;
+ let verseFa=n===4?"این آفرینش خداست؛ پس به من نشان دهید کسانی که غیر از او هستند چه آفریده‌اند؟":"پروردگارا، مرا و از فرزندانم برپادارنده نماز قرار بده؛ پروردگارا، دعایم را بپذیر.";
+ $("textContent").innerHTML=`<h3>${n===4?"درس چهارم: نِظامُ الطَّبيعَةِ":"درس پنجم: يا إلهي"}</h3><div class="arabic">${verse}</div><div class="translation">${verseFa}</div>${blocks.map((x,i)=>`<div class="arabic">${x}</div><div class="translation">${tr[i]||""}</div>`).join("")}${n===5?`<div class="arabic">${lesson5DhikrVerse}</div><div class="translation">آنان که ایمان آورده‌اند و دل‌هایشان به یاد خدا آرامش می‌یابد؛ آگاه باشید که دل‌ها به یاد خدا آرامش می‌یابد.</div>`:""}<hr><h3>متن تکمیلی</h3>${n===4?`<div class="arabic">${nahj45}</div><div class="translation">نامه چهل‌وپنجم نهج‌البلاغه به عثمان بن حنیف؛ درباره عدالت، ساده‌زیستی و مسئولیت پیشوا.</div><div class="arabic">${fishText}</div><div class="translation">متن «السَّمَكُ الْمَدْفونُ» درباره نوعی ماهی آفریقایی است که هنگام خشکسالی زیر گل پنهان می‌شود.</div>`:`<div class="arabic">${nahj31}</div><div class="translation">ای فرزندم، خود را میان خویش و دیگری میزان قرار بده؛ برای دیگری همان را دوست بدار که برای خود دوست می‌داری.</div>`}`;
+}
+</script>
+
+
+<script>
+lesson4Exercises.unshift({
+ title:"حول النص: درست/نادرست و انتخاب واژه مناسب",
+ items:[
+ "الف) عَيِّنِ الصَّحيحَ وَالْخَطَأَ حَسَبَ نَصِّ الدَّرْسِ:",
+ "١. الرَّوابِطُ الْمُتَداخِلَةُ بَيْنَ الْكائِناتِ الْحَيَّةِ وَبيئَتِها تُؤَدّي إِلى اخْتِلالِ التَّوازُنِ في الطَّبيعَةِ. (صحيح / خطأ)",
+ "٢. كانَ الْفَلّاحُ يَمْلِكُ مَزْرَعَةً في شَمالِ إِيرانَ يَزْرَعُ فيها الرُّزَّ. (صحيح / خطأ)",
+ "٣. ظَنَّ الْمُزارِعُ أَنَّ الْبُوماتِ هِيَ الَّتي تَأْكُلُ أَفْراخَ الطُّيورِ. (صحيح / خطأ)",
+ "٤. الْمُزارِعُ لَمْ يَسْمَحْ لِلثَّعالِبِ بِالدُّخولِ إِلى مَزْرَعَتِهِ. (صحيح / خطأ)",
+ "٥. كانَ الْمُزارِعُ يُرَبّي الطُّيورَ وَالْبُوماتِ في مَزْرَعَتِهِ. (صحيح / خطأ)",
+ "٦. في النِّهايَةِ حافَظَ الْمُزارِعُ عَلَى الطُّيورِ وَأَفْراخِها. (صحيح / خطأ)",
+ "٧. تُعَدُّ النُّفاياتُ الصِّناعِيَّةُ تَهْديداً لِنِظامِ الطَّبيعَةِ. (صحيح / خطأ)",
+ "ب) اِنْتَخِبِ الْكَلِمَةَ الصَّحيحَةَ لِلْفَراغِ:",
+ "١. بَعْدَ (سِنينَ / شُهورٍ) شاهَدَ الْمُزارِعُ أَنَّ الْخَضْراواتِ بِالْمَزْرَعَةِ تَتَعَرَّضُ لِلْأَكْلِ وَالتَّلَفِ.",
+ "٢. كانَتْ مَجْموعَةٌ كَبيرَةٌ مِنَ (الثَّعالِبِ / الْفِئْرانِ) تَهْجُمُ عَلَى الْخَضْراواتِ وَتَأْكُلُها.",
+ "٣. عَيْشُ الْحَيَواناتِ بَعْضِها عَلى بَعْضٍ يُحَقِّقُ إِيجادَ (النُّفاياتِ / التَّوازُنِ) في الطَّبيعَةِ.",
+ "٤. أَيُّ خَلَلٍ في نِظامِ الطَّبيعَةِ يُؤَدّي إِلى تَخْريبِها وَ(مَوْتِ / حَياةِ) مَنْ فيها.",
+ "٥. إِيجادُ النُّفاياتِ الصِّناعِيَّةِ وَالْمَنْزِلِيَّةِ (يُهَدِّدُ / لا يُهَدِّدُ) نِظامَ الطَّبيعَةِ.",
+ "٦. تَدَخُّلُ الْإِنْسانِ في أُمورِ الطَّبيعَةِ يُؤَدّي إِلى (تَنْظيمِ / اخْتِلالِ) تَوازُنِها.",
+ "٧. هَدَّدَ الْمُزارِعُ الطَّبيعَةَ في مَزْرَعَتِهِ بِـ(حِفْظِ / قَتْلِ) بوماتِها."
+ ]
+});
+lesson4Exercises.push({
+ title:"اِخْتَبِرْ نَفْسَكَ: ترجمه و تشخیص مفعول مطلق",
+ items:[
+ "١. ﴿فَاصْبِرْ صَبْراً جَميلاً﴾ (الْمَعارِج: ٥). الف) قطعاً شکیبایی کن. ب) به زیبایی صبر کن. سپس نوع مفعول مطلق را مشخص کن.",
+ "٢. ﴿اذْكُرُوا اللّٰهَ ذِكْراً كَثيراً﴾ (الْأَحْزاب: ٤١). الف) خدا را همیشه یاد کنید. ب) خدا را بسیار یاد کنید. سپس نوع مفعول مطلق را مشخص کن.",
+ "٣. ﴿وَكَلَّمَ اللّٰهُ موسى تَكْليماً﴾ (النِّساء: ١٦٤). الف) خدا با موسی قطعاً سخن گفت. ب) خدا با موسی سخنی گفت. سپس نوع مفعول مطلق را مشخص کن.",
+ "٤. ﴿وَنُزِّلَ الْمَلائِكَةُ تَنْزيلاً﴾ (الْفُرْقان: ٢٥). ترجمه مناسب را انتخاب و مفعول مطلق را مشخص کن."
+ ]
+});
+lesson5Exercises.unshift({
+ title:"اِخْتَبِرْ نَفْسَكَ: ترجمه جمله‌ها و تعیین منادا",
+ items:[
+ "١. ﴿قُلْ يا أَيُّهَا الْكافِرونَ، لا أَعْبُدُ ما تَعْبُدونَ، وَلا أَنْتُمْ عابِدونَ ما أَعْبُدُ﴾ (الْكافِرون: ١ ـ ٣).",
+ "٢. ﴿رَبِّ اجْعَلْني مُقيمَ الصَّلاةِ وَمِنْ ذُرِّيَّتي رَبَّنا وَتَقَبَّلْ دُعاءِ﴾ (إِبْراهيم: ٤٠).",
+ "٣. ﴿يا أَيُّهَا الْإِنْسانُ ما غَرَّكَ بِرَبِّكَ الْكَريمِ﴾ (الْإِنْفِطار: ٦).",
+ "٤. ﴿رَبَّنا إِنَّنا سَمِعْنا مُنادِياً يُنادي لِلْإيمانِ﴾ (آلِ عِمْران: ١٩٣).",
+ "٥. ﴿يا داوودُ إِنّا جَعَلْناكَ خَليفَةً في الْأَرْضِ﴾ (ص: ٢٦).",
+ "٦. اللّٰهُمَّ، إِنّي أَسْأَلُكَ بِاسْمِكَ، يا اللّٰهُ، يا رَحْمانُ، يا خَيْرَ الْغافِرينَ، يا ساتِرَ كُلِّ الذُّنوبِ، يا مَنْ سَتَرَ الْقَبيحَ، يا غَفّارُ، يا أَحْسَنَ الْخالِقينَ. (مِنْ دُعاءِ الْجَوْشَنِ الْكَبيرِ)",
+ "دستور تمرین: جمله‌ها را ترجمه کنید و در هر مورد حرف ندا و منادا را مشخص کنید."
+ ]
+});
+lesson5Exercises.push({
+ title:"عبارت پایانی کتاب",
+ items:["أَيُّهَا الْأَحِبّاءُ، نَسْتَوْدِعُكُمُ اللّٰهَ، وَنَرْجو لَكُمْ حَياةً مَليئَةً بِالنَّجاحِ مَعَ السَّلامَةِ، في أَمانِ اللّٰهِ."]
+});
+</script>
+
+
+<script>
+function openTeacher(){if($("teacherPin").value!=="1405"){alert("رمز دبیر نادرست است.");return}renderReports();$("teacherArea").classList.remove("hidden");$("teacherStats").innerHTML=`<p><b>دانش‌آموز:</b> ${store.student||"ثبت نشده"}</p><p><b>تعداد آزمون:</b> ${store.tests.length} | <b>امتیاز:</b> ${store.points} | <b>بازی‌ها:</b> ${store.games}</p>`+$("reportTable").innerHTML;}
+</script>
+
+</body>
+</html>
